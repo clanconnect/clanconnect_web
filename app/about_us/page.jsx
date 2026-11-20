@@ -1,4 +1,5 @@
-import AboutContainer from '@/components/pages/About';
+import AboutV2 from '@/components/pages/AboutV2';
+import { outfit } from '../fonts';
 
 const DESCRIPTION =
   'ClanConnect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -25,5 +26,5 @@ export const metadata = {
 };
 
 export default function AboutUsPage() {
-  return <AboutContainer />;
+  return <AboutV2 className={outfit.className} />;
 }

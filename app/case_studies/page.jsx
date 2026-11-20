@@ -1,4 +1,5 @@
-import CaseStudyContainer from '@/components/pages/CaseStudy';
+import CaseStudiesV2 from '@/components/pages/CaseStudiesV2';
+import { outfit } from '../fonts';
 
 const DESCRIPTION =
   'ClanConnect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -25,5 +26,5 @@ export const metadata = {
 };
 
 export default function CaseStudiesPage() {
-  return <CaseStudyContainer />;
+  return <CaseStudiesV2 className={outfit.className} />;
 }

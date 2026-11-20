@@ -9240,7 +9240,7 @@ export const brandData = [
     brandLogo: crompton,
     brandLogo2x: crompton2x,
     brandLogo3x: crompton3x,
-    title: "Sennheiser",
+    title: "Crompton",
   },
   {
     brandLogo: WB,
@@ -9330,7 +9330,7 @@ export const brandData = [
   },{
     brandLogoWebp: cultfitwebp,
     brandLogo: cultfit,
-    title: "Bluesemi",
+    title: "Cult Fit",
   }
   ,{
     brandLogoWebp: diataalwebp,

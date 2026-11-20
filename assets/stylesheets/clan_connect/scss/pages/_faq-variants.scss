@@ -1,0 +1,217 @@
+// FAQ design previews (components/pages/FaqV2/variants). Same shared look as the rest of
+// the site; only layout differs. fqa = centred, fqb = topic cards, fqc = answer panel.
+
+// ---------- Preview switcher ----------
+.nvx-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 1200;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(13, 27, 62, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 40px -16px rgba(13, 27, 62, 0.6);
+  overflow-x: auto;
+  scrollbar-width: none;
+  > span { flex: none; padding: 0 10px 0 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+  a {
+    flex: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    strong { margin-right: 4px; }
+    &:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    &.is-on { background: #fff; color: $hv2-ink; }
+  }
+}
+
+// =====================================================================
+// A, Centred help centre
+// =====================================================================
+.fqa-hero {
+  padding: 140px 0 10px;
+  text-align: center;
+  &__inner { display: flex; flex-direction: column; align-items: center; }
+  .hv2-title { margin-top: 20px; }
+  &__text { margin-top: 18px !important; max-width: 560px; font-size: 17px; line-height: 1.6; color: $hv2-muted; }
+}
+.fqa-search { width: min(620px, 100%); margin-top: 34px; input { height: 60px; font-size: 16px; } }
+
+.fqa-body {
+  max-width: 860px !important;
+  padding-top: 56px !important;
+  padding-bottom: 120px !important;
+}
+.fqa-chips { width: max-content; max-width: 100%; margin: 0 auto; }
+.fqa-count { margin: 30px 0 18px !important; text-align: center; font-size: 15px; color: $hv2-muted; strong { color: $hv2-ink; } }
+.fqa-list { margin: 0; padding: 0; }
+.fqa-note { margin-top: 24px !important; }
+
+.fqa-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 80px;
+  padding: 48px 32px;
+  border-radius: 32px;
+  text-align: center;
+  background: $hv2-blue-soft;
+  &__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: #fff; color: $hv2-blue; font-size: 24px; }
+  h2 { margin-top: 20px !important; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; letter-spacing: -0.02em; color: $hv2-ink; }
+  p { margin: 8px 0 24px !important; font-size: 16px; color: $hv2-muted; }
+}
+
+// =====================================================================
+// B, Topic cards first
+// =====================================================================
+.fqb-topics { padding-top: 60px !important; }
+.fqb-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.fqb-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 34px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e3eaf2, 0 24px 40px -34px rgba(13, 27, 62, 0.5);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+  &:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px #cfe3f4, 0 34px 50px -34px rgba(13, 27, 62, 0.45); }
+  &__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: $hv2-blue-soft; color: $hv2-blue; font-size: 22px; }
+  h2 { margin-top: 24px !important; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: $hv2-ink; }
+  &__count { margin-top: 4px !important; font-size: 14px; color: $hv2-muted; }
+  &__peek {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 22px 0 !important;
+    button {
+      width: 100%;
+      padding: 10px 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #2b3a55;
+      box-shadow: inset 0 -1px 0 #eef2f7;
+      transition: color 0.2s;
+      &:hover { color: $hv2-blue; }
+    }
+  }
+  &__all {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: $hv2-blue;
+    i { transition: transform 0.3s; }
+    &:hover i { transform: translateY(3px); }
+  }
+}
+.fqb-section {
+  padding-top: 100px !important;
+  scroll-margin-top: 80px;
+  max-width: 1000px !important;
+}
+.fqb-list { margin: 36px 0 0 !important; padding: 0; }
+.fqb-section .fq2-note { margin-top: 24px !important; }
+.fqb-end {
+  padding-top: 90px !important;
+  padding-bottom: 120px !important;
+  &__inner { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; p { font-size: 22px; font-weight: 700; color: $hv2-ink; } }
+}
+
+// =====================================================================
+// C, Questions + answer panel
+// =====================================================================
+.fqc-body { padding-top: 60px !important; padding-bottom: 120px !important; }
+.fqc-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.fqc-chips { width: max-content; max-width: 100%; margin: 0; }
+.fqc-search { width: min(360px, 100%); }
+
+.fqc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 40px;
+}
+.fqc-list { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.fqc-q {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  text-align: left;
+  color: $hv2-ink;
+  transition: background 0.2s;
+  &:hover { background: #f6f9fc; }
+  &__hl { position: absolute; inset: 0; border-radius: 16px; background: $hv2-blue-soft; box-shadow: inset 3px 0 0 $hv2-blue; }
+  &__text, .hv2-faq__tag, > i { position: relative; }
+  &__text { flex: 1; font-size: 16px; font-weight: 600; line-height: 1.4; }
+  > i { color: $hv2-muted; opacity: 0; transform: translateX(-4px); transition: opacity 0.2s, transform 0.2s; }
+  &:hover > i, &.is-on > i { opacity: 1; transform: none; }
+  &.is-on > i { color: $hv2-blue; }
+  &:focus-visible { outline: 3px solid $hv2-blue; outline-offset: -3px; }
+}
+.fqc-inline { display: none; }
+
+.fqc-panel {
+  position: sticky;
+  top: 110px;
+  padding: 36px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e3eaf2, 0 30px 50px -40px rgba(13, 27, 62, 0.5);
+  h2 { margin-top: 16px !important; font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: $hv2-ink; }
+  &__help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 22px;
+    box-shadow: inset 0 1px 0 #e3eaf2;
+    span { font-size: 15px; font-weight: 600; color: $hv2-ink; }
+  }
+}
+// The panel's answer: no side padding (the panel has its own).
+.fqc-answer {
+  margin-top: 16px;
+  p, .fq2-sub { padding-left: 0 !important; padding-right: 0 !important; }
+  ul { padding-left: 20px !important; }
+  p { font-size: 16px; }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 991px) {
+  .fqa-hero, .fqc-body { padding-top: 110px; }
+  .fqb-cards { grid-template-columns: 1fr; }
+  .fqc-layout { grid-template-columns: 1fr; gap: 0; }
+  .fqc-panel { display: none; }
+  .fqc-inline { display: block; padding: 4px 0 8px; }
+}

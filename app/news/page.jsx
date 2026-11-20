@@ -1,4 +1,5 @@
-import StaticNewsPage from '@/components/pages/News';
+import NewsV2 from '@/components/pages/NewsV2';
+import { outfit } from '../fonts';
 
 const DESCRIPTION =
   'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -25,5 +26,5 @@ export const metadata = {
 };
 
 export default function NewsPage() {
-  return <StaticNewsPage />;
+  return <NewsV2 className={outfit.className} />;
 }

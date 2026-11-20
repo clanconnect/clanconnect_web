@@ -1,0 +1,468 @@
+// Pricing page (components/pages/PricingV2). Reuses the home switch (.hv2-switch), pills
+// (.hv2-pill), FAQ accordion (.hv2-faq__*) and the FAQ page's note (.fq2-note); this file
+// adds the hero, plan cards, comparison table and layout.
+
+.pv2-hero {
+  padding: 130px 0 10px;
+  text-align: center;
+  .container { display: flex; flex-direction: column; align-items: center; }
+  .hv2-title { margin-top: 20px; }
+  &__text { margin-top: 18px !important; max-width: 560px; font-size: 17px; line-height: 1.6; color: $hv2-muted; }
+}
+.pv2-switch {
+  margin-top: 32px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px $hv2-line, $hv2-shadow;
+  button { padding: 11px 24px; }
+  i { margin-right: 4px; }
+}
+
+// ---------- Plan cards ----------
+.pv2-plans { padding-top: 56px !important; }
+.pv2-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  grid-template-columns: repeat(var(--pv2-cols, 3), minmax(0, 1fr));
+  &--1 { --pv2-cols: 1; max-width: 420px; margin: 0 auto; }
+  &--2 { --pv2-cols: 2; max-width: 860px; margin: 0 auto; }
+  &--3 { --pv2-cols: 3; }
+  &--4 { --pv2-cols: 4; }
+}
+
+.pv2-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px $hv2-line, 0 24px 50px -34px rgba(13, 60, 120, 0.35);
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    h3 { font-size: 20px; font-weight: 700; }
+  }
+  &__badge,
+  &__save {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  &__save { background: #e5f8ef; color: #0e8a52; }
+  &__badge { background: linear-gradient(135deg, #ec008c, #1ea8e0); color: #fff; }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-top: 22px;
+    s { font-size: 18px; color: $hv2-muted; }
+    strong { font-size: clamp(36px, 3.2vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    span { font-size: 16px; font-weight: 600; color: $hv2-muted; }
+  }
+  &__per { margin-top: 8px !important; font-size: 15px; font-weight: 600; color: $hv2-blue; }
+  &__note { margin-top: 6px !important; font-size: 13px; color: $hv2-muted; }
+  &__cta { margin-top: 22px; justify-content: center; width: 100%; }
+  &__desc { margin-top: 16px !important; font-size: 14px; line-height: 1.5; color: $hv2-muted; }
+
+  &__list {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px !important;
+    padding-top: 22px !important;
+    box-shadow: inset 0 1px 0 $hv2-line;
+    li { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; }
+    i { flex: none; color: $hv2-blue; font-size: 16px; line-height: 1.3; }
+  }
+  &__zap {
+    margin-top: 22px;
+    padding-top: 20px;
+    box-shadow: inset 0 1px 0 $hv2-line;
+    > p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      i { color: #ec008c; }
+    }
+    .pv2-card__list { margin-top: 12px !important; padding-top: 0 !important; box-shadow: none; }
+  }
+
+  // Best value: the home page's dark brand card.
+  &--featured {
+    color: #fff;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(30, 168, 224, 0.45) 0%, transparent 55%),
+      linear-gradient(160deg, #13295a, $hv2-ink);
+    box-shadow: 0 30px 60px -28px rgba(13, 27, 62, 0.7);
+    h3, .pv2-card__price strong { color: #fff; }
+    .pv2-card__price s, .pv2-card__price span, .pv2-card__note, .pv2-card__desc { color: rgba(255, 255, 255, 0.7); }
+    .pv2-card__per { color: #7fd0ff; }
+    .pv2-card__list, .pv2-card__zap { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+    .pv2-card__zap .pv2-card__list { box-shadow: none; }
+    .pv2-card__list i { color: #7fd0ff; }
+  }
+}
+.pv2-note { max-width: 860px; margin: 32px auto 0 !important; }
+
+// ---------- Comparison table ----------
+.pv2-compare { padding-top: 100px !important; }
+.pv2-compare__head { margin-bottom: 28px; }
+.pv2-table {
+  overflow-x: auto;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px $hv2-line;
+
+  table { width: 100%; min-width: 520px; border-collapse: collapse; }
+  th, td { padding: 14px 24px; font-size: 15px; text-align: left; }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    color: $hv2-ink;
+    box-shadow: inset 0 -1px 0 $hv2-line;
+  }
+  thead th + th, td { width: 26%; text-align: center; }
+  tbody th { font-weight: 500; color: $hv2-ink; }
+  tbody tr:not(.pv2-table__group) + tr th,
+  tbody tr:not(.pv2-table__group) + tr td { box-shadow: inset 0 1px 0 #eef3f8; }
+  &__group th {
+    padding-top: 22px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $hv2-blue;
+    background: linear-gradient(#fff, #fff);
+  }
+}
+.pv2-yes { color: #0e8a52; font-size: 20px; }
+.pv2-no { color: #b8c4d4; font-size: 18px; }
+.pv2-val { font-size: 14px; font-weight: 600; color: $hv2-ink; }
+
+// ---------- FAQ ----------
+.pv2-faq {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.75fr) 1.5fr;
+  gap: 56px;
+  align-items: start;
+  padding-top: 110px !important;
+  padding-bottom: 110px !important;
+
+  &__side {
+    position: sticky;
+    top: 110px;
+    p { margin-top: 14px !important; max-width: 320px; font-size: 16px; line-height: 1.55; color: $hv2-muted; }
+  }
+  &__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .hv2-faq__a a { color: $hv2-blue; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199px) {
+  .pv2-grid--4 { --pv2-cols: 2; max-width: 860px; margin: 0 auto; }
+}
+@media (max-width: 991px) {
+  .pv2-hero { padding-top: 110px; }
+  .pv2-grid--3 { --pv2-cols: 2; }
+  .pv2-faq { grid-template-columns: 1fr; gap: 28px; &__side { position: static; } }
+}
+@media (max-width: 640px) {
+  .pv2-grid { --pv2-cols: 1 !important; max-width: 440px; margin: 0 auto; }
+  .pv2-card { padding: 26px 22px; }
+  .pv2-switch button { padding: 10px 16px; }
+  .pv2-table th, .pv2-table td { padding: 12px 14px; font-size: 14px; }
+  .pv2-compare { padding-top: 72px !important; }
+}
+
+// =====================================================================
+// Layout previews (/pricing/preview/b-d, components/pages/PricingV2/variants)
+// =====================================================================
+
+// ----- B, Both audiences -----
+.pv2-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+.pv2-block {
+  padding-top: 80px !important;
+  scroll-margin-top: 100px;
+  & + & { margin-top: 40px; padding-top: 100px !important; box-shadow: inset 0 1px 0 $hv2-line; }
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    p { max-width: 360px; font-size: 16px; line-height: 1.55; color: $hv2-muted; }
+  }
+  &__more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 32px;
+    > .hv2-pill i { margin-left: 4px; }
+  }
+  &__table { width: 100%; overflow: hidden; > .pv2-table { margin-top: 24px; } }
+}
+
+// ----- C, Plan table -----
+.pv2-ptable {
+  table { min-width: 760px; }
+  thead th { position: static; vertical-align: top; padding: 26px 18px; box-shadow: inset 0 -1px 0 $hv2-line; }
+  thead th + th, td { width: auto; }
+  th[scope='row'], .pv2-ptable__corner { position: sticky; left: 0; z-index: 1; background: #fff; min-width: 190px; }
+  .pv2-ptable__corner { vertical-align: bottom; span { font-size: 13px; color: $hv2-muted; font-weight: 600; } }
+  .is-best { background: $hv2-blue-soft; }
+  thead .is-best { border-radius: 18px 18px 0 0; }
+
+  &__plan { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  &__name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    em { font-style: normal; padding: 3px 10px; border-radius: 999px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ec008c, #1ea8e0); }
+    em.is-save { color: #0e8a52; background: #e5f8ef; }
+  }
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 6px;
+    s { font-size: 14px; font-weight: 400; color: $hv2-muted; }
+    strong { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    small { font-size: 13px; color: $hv2-muted; }
+  }
+  &__per { font-size: 13px; font-weight: 600; color: $hv2-blue; }
+  &__note { font-size: 12px; font-weight: 400; color: $hv2-muted; }
+  &__cta { margin-top: 10px; height: 42px; padding: 0 18px; font-size: 14px; justify-content: center; }
+  &__zap td { vertical-align: top; text-align: left; }
+  &__zap ul { display: grid; gap: 6px; margin: 0 !important; padding: 0 !important; li { font-size: 13px; line-height: 1.4; } }
+}
+
+// ----- D, Free vs Premium -----
+.pv2-trial {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 860px;
+  margin: 0 auto 24px;
+  padding: 16px 16px 16px 22px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #fdeaf5, $hv2-blue-soft);
+  > i { font-size: 24px; color: #ec008c; }
+  p { flex: 1; font-size: 15px; color: $hv2-muted; strong { color: $hv2-ink; } }
+}
+.pv2-premium { display: flex; flex-direction: column; gap: 14px; }
+.pv2-billing {
+  align-self: center;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px $hv2-line;
+  button { padding: 9px 20px; font-size: 14px; }
+  em { font-style: normal; font-size: 12px; font-weight: 700; color: #0e8a52; }
+  .is-active em { color: #7ff0b8; }
+}
+@media (max-width: 640px) {
+  .pv2-trial { flex-wrap: wrap; .hv2-pill { width: 100%; justify-content: center; } }
+}
+
+// ----- E, Plan finder -----
+.pv2-finder {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 420px);
+  gap: 56px;
+  align-items: start;
+  padding-top: 56px !important;
+
+  &__options { display: grid; gap: 12px; margin-top: 28px; }
+  &__opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 20px;
+    border: 0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px $hv2-line;
+    text-align: left;
+    transition: box-shadow 0.25s, background-color 0.25s;
+    strong { display: block; font-size: 16px; color: $hv2-ink; }
+    small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: $hv2-muted; }
+    &:hover { box-shadow: inset 0 0 0 1px $hv2-blue; }
+    &.is-on { background: $hv2-blue-soft; box-shadow: inset 0 0 0 2px $hv2-blue; }
+    &:focus-visible { outline: 3px solid $hv2-blue; outline-offset: 2px; }
+  }
+  &__dot {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px #b8c4d4;
+    transition: box-shadow 0.25s;
+    .is-on & { box-shadow: inset 0 0 0 6px $hv2-blue; }
+  }
+  &__pick { position: sticky; top: 110px; }
+}
+.pv2-all { padding-top: 100px !important; .hv2-title { margin-bottom: 28px; } }
+@media (max-width: 991px) {
+  .pv2-finder { grid-template-columns: 1fr; gap: 28px; &__pick { position: static; } }
+}
+
+// ----- F, Spotlight + rows -----
+.pv2-split {
+  padding: 130px 0 10px;
+  // Top-aligned: the spotlight card is tall (its Zap list), so centring sank the headline.
+  &__grid { display: grid; grid-template-columns: 1.1fr minmax(0, 420px); gap: 56px; align-items: start; }
+  &__copy { display: flex; flex-direction: column; align-items: flex-start; padding-top: 48px; .hv2-title { margin-top: 20px; } }
+  .pv2-switch { margin-top: 28px; }
+}
+.pv2-rows {
+  padding-top: 90px !important;
+  .hv2-title { margin-bottom: 28px; }
+  &__list { display: grid; gap: 12px; margin: 0 !important; padding: 0 !important; }
+}
+.pv2-row {
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px $hv2-line;
+  &.is-open { box-shadow: inset 0 0 0 1px $hv2-blue, 0 20px 40px -30px rgba(13, 60, 120, 0.4); }
+
+  &__main {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(200px, 1.2fr) minmax(160px, 1fr) 270px; // fixed actions column keeps rows aligned
+    align-items: center;
+    gap: 20px;
+    padding: 18px 18px 18px 26px;
+  }
+  &__name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    strong { font-size: 18px; }
+    em { font-style: normal; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ec008c, #1ea8e0); }
+    em.is-save { color: #0e8a52; background: #e5f8ef; }
+  }
+  &__price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    s { font-size: 14px; color: $hv2-muted; }
+    strong { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    small { font-size: 13px; color: $hv2-muted; }
+    span { font-size: 13px; font-weight: 600; color: $hv2-blue; }
+  }
+  &__note { font-size: 13px; color: $hv2-muted; }
+  &__actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; .hv2-pill { height: 44px; } }
+  &__toggle {
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: $hv2-ink;
+    white-space: nowrap;
+    &:hover { color: $hv2-blue; }
+  }
+  &__more { overflow: hidden; }
+  &__lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 4px 26px 24px;
+    ul { display: grid; gap: 8px; margin: 0 !important; padding: 0 !important; }
+    li { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; i { color: $hv2-blue; } }
+    p { display: flex; align-items: center; gap: 8px; margin-bottom: 10px !important; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; i { color: #ec008c; } }
+  }
+}
+@media (max-width: 991px) {
+  .pv2-split { padding-top: 110px; &__grid { grid-template-columns: 1fr; gap: 36px; } }
+  .pv2-row__main { grid-template-columns: 1fr auto; padding: 18px 18px 18px 22px; }
+  .pv2-row__note { grid-column: 1 / -1; order: 3; }
+  .pv2-row__actions { grid-column: 1 / -1; order: 4; justify-content: space-between; }
+  .pv2-row__lists { grid-template-columns: 1fr; }
+}
+
+// ----- G, Growth path -----
+.pv2-path {
+  &__steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--pv2-steps, 4), minmax(0, 1fr));
+    gap: 12px;
+    max-width: 980px;
+    margin: 0 auto 36px !important;
+    padding: 0 !important;
+    list-style: none; // the dots carry the numbers
+  }
+  // The line runs between the first and last dots; the blue part shows progress.
+  &__line {
+    position: absolute;
+    top: 21px;
+    left: calc(100% / var(--pv2-steps) / 2);
+    right: calc(100% / var(--pv2-steps) / 2);
+    height: 3px;
+    border-radius: 3px;
+    background: $hv2-line;
+    span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(var(--pv2-progress) * 100%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ec008c, #1ea8e0);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  &__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    padding: 0 6px 12px;
+    border: 0;
+    background: none;
+    text-align: center;
+    small { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: $hv2-muted; }
+    strong { font-size: 17px; color: $hv2-ink; }
+    &:focus-visible { outline: 3px solid $hv2-blue; outline-offset: 4px; border-radius: 12px; }
+  }
+  &__dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 0 0 2px $hv2-line;
+    font-weight: 800;
+    color: $hv2-muted;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s, scale 0.3s;
+    .is-past & { background: $hv2-blue-soft; color: $hv2-blue; box-shadow: inset 0 0 0 2px $hv2-blue; }
+    .is-on & { background: $hv2-ink; color: #fff; box-shadow: 0 0 0 6px rgba(21, 146, 224, 0.18); scale: 1.08; }
+  }
+  &__price { font-size: 14px; font-weight: 600; color: $hv2-blue; }
+  &__panel { max-width: 440px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .pv2-path__steps { overflow-x: auto; grid-template-columns: repeat(var(--pv2-steps, 4), 120px); justify-content: start; padding-bottom: 6px !important; }
+}

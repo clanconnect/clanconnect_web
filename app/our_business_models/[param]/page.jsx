@@ -1,4 +1,5 @@
 import OurBusinessModalBrands from '@/components/pages/OurBusinessModal/OurBusinessModalBrands';
+import { outfit } from '../../fonts';
 
 const DESCRIPTION =
   'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -34,5 +35,5 @@ export async function generateMetadata({ params }) {
 }
 
 export default function OurBusinessModelsPage() {
-  return <OurBusinessModalBrands />;
+  return <OurBusinessModalBrands className={outfit.className} />;
 }

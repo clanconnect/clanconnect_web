@@ -849,12 +849,14 @@ html {
 
 
 
+/* clip (not hidden + overflow-y: auto): stops sideways scroll without turning <body>
+   into its own scroll container, which broke position: sticky on every page. The
+   window does the scrolling, so nothing scrolled the body anyway. */
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   font-weight: 400;
   font-family: "Open Sans", sans-serif;
   color: #696969;
-  overflow-y: auto;
 }
 
 /* body.loaded {

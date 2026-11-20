@@ -17,6 +17,9 @@ import { Header } from "@/layout/header";
 import Footer from "@/layout/footer";
 import ScrollToTop from "@/components/scrollToTop";
 import AppEffects from "@/components/AppEffects";
+import SiteLoader from "@/components/SiteLoader";
+import FloatingCta from "@/components/FloatingCta";
+import { outfit } from "./fonts";
 
 const BASE_URL = "https://www.clanconnect.ai";
 
@@ -60,7 +63,8 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded"
         />
       </head>
-      <body suppressHydrationWarning>
+      <body className={outfit.variable} suppressHydrationWarning>
+        <SiteLoader />
         {/* Google Tag Manager */}
         <Script id="gtm" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -73,6 +77,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <Header />
         {children}
         <Footer />
+        <FloatingCta />
         <ScrollToTop />
         <AppEffects />
       </body>

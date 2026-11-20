@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Dev only: let phones on the local network open the dev server by IP
+  // (e.g. http://192.168.1.3:3000). Without this, Next blocks the /_next scripts
+  // for any host other than localhost, so the page never hydrates: no JS,
+  // animations stuck invisible. Private LAN ranges only; ignored in production.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.16.*.*"],
   // Deployed on Vercel, so the app runs as a real Next.js server: the built-in
   // image optimizer, route handlers and ISR are all available. (This used to be
   // `output: "export"` targeting S3+CloudFront, which forced

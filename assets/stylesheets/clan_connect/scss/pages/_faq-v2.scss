@@ -1,0 +1,71 @@
+// FAQ page (components/pages/FaqV2). Reuses the home FAQ accordion (.hv2-faq__*), the
+// Case Studies chips (.csv-filters) and the Blogs search (.bv2-search); this file only
+// adds layout and spacing.
+
+.fq2-hero {
+  padding: 130px 0 10px;
+  .hv2-title { margin-top: 20px; }
+  &__text { margin-top: 18px !important; max-width: 620px; font-size: 17px; line-height: 1.6; color: $hv2-muted; }
+}
+.fq2-search { margin-top: 32px; width: min(520px, 100%); }
+
+.fq2-body { padding-top: 60px !important; padding-bottom: 120px !important; }
+.fq2-chips { width: max-content; max-width: 100%; margin: 0 0 48px; }
+
+.fq2-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.75fr) 1.5fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.fq2-side {
+  position: sticky;
+  top: 110px;
+  &__count { margin-top: 14px !important; font-size: 15px; color: $hv2-muted; strong { color: $hv2-ink; } }
+  &__help {
+    margin-top: 40px;
+    padding-top: 26px;
+    box-shadow: inset 0 1px 0 #e3eaf2;
+    p { margin-bottom: 14px !important; font-size: 16px; font-weight: 600; color: $hv2-ink; }
+  }
+}
+
+.fq2-main { min-width: 0; }
+.fq2-list { margin: 0; padding: 0; }
+
+// Answers: put back the list bullets (.hv2 resets them) and space sub-headed parts.
+.fq2-a {
+  ul { list-style: disc !important; padding-bottom: 12px !important; }
+  li { margin-bottom: 6px; }
+  li::marker { color: $hv2-blue; }
+  .fq2-sub {
+    padding: 0 20px;
+    strong { display: block; margin-bottom: 4px; font-size: 15px; color: $hv2-ink; }
+    p { padding: 0 0 12px; }
+  }
+  .fq2-inline-img { display: inline-block; margin: 0 6px; vertical-align: -5px; }
+  .fq2-img { display: block; width: auto; max-width: min(420px, calc(100% - 40px)); margin: 4px 20px 20px; border-radius: 14px; box-shadow: 0 0 0 1px #e3eaf2; }
+}
+
+.fq2-note {
+  margin-top: 28px !important;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: $hv2-blue-soft;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2b3a55;
+  strong { color: $hv2-ink; }
+}
+
+@media (max-width: 991px) {
+  .fq2-hero { padding-top: 110px; }
+  .fq2-layout { grid-template-columns: 1fr; gap: 24px; }
+  .fq2-side { position: static; &__help { display: none; } }
+  .fq2-chips { margin-bottom: 32px; }
+}
+@media (max-width: 575px) {
+  .fq2 .hv2-faq__item button { grid-template-columns: 1fr auto; }
+  .fq2 .hv2-faq__tag { display: none; }
+}

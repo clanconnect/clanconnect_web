@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import BlogsDetailContainer from '@/components/pages/BlogsDetail/Container';
+import BlogDetailV2 from '@/components/pages/BlogDetailV2';
+import { outfit } from '../../../fonts';
 import { blogsData } from '@/data/data';
 
 const findBlogData = (blogId) => blogsData?.find((b) => Number(blogId) === b.id);
@@ -55,5 +56,5 @@ export default async function BlogDetailPage({ params }) {
   const blogData = findBlogData(blogId);
   if (!blogData) notFound();
 
-  return <BlogsDetailContainer blogData={blogData} />;
+  return <BlogDetailV2 blogData={blogData} className={outfit.className} />;
 }

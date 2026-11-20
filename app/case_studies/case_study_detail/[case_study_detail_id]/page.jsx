@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import CaseStudiesDetailContainer from '@/components/pages/CaseStudyDetail/Container';
+import CaseStudyDetailV2 from '@/components/pages/CaseStudyDetailV2';
+import { outfit } from '../../../fonts';
 import { caseStudyDetailData } from '@/data/data';
 
 const findDetailData = (caseStudyDetailId) =>
@@ -57,5 +58,5 @@ export default async function CaseStudyDetailPage({ params }) {
   const detailData = findDetailData(case_study_detail_id);
   if (!detailData) notFound();
 
-  return <CaseStudiesDetailContainer detailData={detailData} />;
+  return <CaseStudyDetailV2 detailData={detailData} className={outfit.className} />;
 }

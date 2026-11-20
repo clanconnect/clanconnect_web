@@ -1,0 +1,433 @@
+// About page redesign (components/pages/AboutV2). Builds on the home page's .hv2 system
+// (variables, .hv2-title, .hv2-pill, .hv2-switch...), so it is imported after _home-v2.
+
+.abv {
+  padding-bottom: 0;
+  .hv2-eyebrow + .hv2-title { margin-top: 14px; }
+}
+
+.abv-section-head { margin-bottom: 40px; }
+
+// ---------- Hero ----------
+.abv-hero {
+  position: relative;
+  padding: 130px 0 40px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hv2-title { margin-top: 20px; }
+  // Two lines on desktop: a touch smaller than the home hero's xl.
+  .hv2 & .hv2-title--xl { font-size: clamp(40px, 5.2vw, 80px); }
+
+  &__flip {
+    margin-top: 22px !important;
+    font-size: clamp(20px, 1.9vw, 26px);
+    font-weight: 400;
+    color: $hv2-muted;
+  }
+  &__flip-slot {
+    position: relative;
+    display: inline-block;
+    perspective: 600px;
+    vertical-align: bottom;
+    overflow: hidden;
+    padding: 0 2px;
+  }
+  &__flip-word {
+    display: inline-block;
+    font-weight: 700;
+    color: $hv2-blue;
+    transform-origin: 50% 50% -20px;
+  }
+
+  &__text {
+    margin-top: 16px !important;
+    max-width: 520px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: $hv2-muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+}
+
+// The Clan orbit. Faces sit at the top of a full-size "slot" that is rotated to their angle,
+// so turning the ring moves them round; each face is counter-rotated by GSAP to stay upright.
+.abv-orbit {
+  --face-inner: 84px;
+  --face-middle: 62px;
+  --face-outer: 54px;
+
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1;
+  justify-self: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #cfe8fb 0%, rgba(207, 232, 251, 0) 70%);
+  }
+
+  &__ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(21, 146, 224, 0.35);
+
+    &--inner { inset: 29%; --face: var(--face-inner); }
+    &--middle { inset: 15%; --face: var(--face-middle); }
+    &--outer { inset: 3%; --face: var(--face-outer); border-style: solid; border-color: rgba(21, 146, 224, 0.18); }
+  }
+
+  &__slot { position: absolute; inset: 0; }
+
+  &__face {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--face);
+    height: var(--face);
+    margin: calc(var(--face) / -2) 0 0 calc(var(--face) / -2);
+    border-radius: 50%;
+    padding: 3px;
+    background: #fff;
+    box-shadow: 0 10px 24px -10px rgba(13, 60, 120, 0.45);
+
+    img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  }
+  // Founders get the brand gradient border.
+  &__ring--inner &__face { background: linear-gradient(135deg, #e8318a, #7b3fa0 50%, #1592e0); }
+
+  &__core {
+    position: absolute;
+    inset: 41%;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 18px 40px -16px rgba(13, 60, 120, 0.5);
+    img { position: relative; width: 56%; height: auto; }
+  }
+  &__pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(21, 146, 224, 0.25);
+  }
+}
+
+// ---------- Mission ----------
+.abv-mission {
+  padding: 90px 0 40px;
+
+  &__text {
+    margin-top: 18px !important;
+    max-width: 1100px;
+    font-size: clamp(26px, 3.3vw, 48px);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: $hv2-ink;
+  }
+  &__w.is-accent { color: $hv2-blue; }
+}
+
+// ---------- Values (pinned horizontal ride on desktop) ----------
+.abv-values {
+  padding: 64px 0 56px;
+  overflow: hidden;
+
+  &__head { margin-bottom: 32px; }
+
+  &__bar {
+    margin-top: 20px;
+    height: 3px;
+    max-width: 320px;
+    border-radius: 3px;
+    background: $hv2-line;
+    overflow: hidden;
+    span { display: block; height: 100%; background: $hv2-blue; transform-origin: left center; }
+  }
+
+  &__viewport { perspective: 1400px; }
+
+  &__track {
+    display: flex;
+    gap: 28px;
+    width: max-content;
+    // Line the first card up with the container's left edge.
+    padding: 0 max(24px, calc((100vw - 1320px) / 2 + 12px)) !important;
+  }
+}
+
+.abv-value {
+  position: relative;
+  width: 420px;
+  // The section is pinned on desktop, so the cards must fit the screen height with the heading.
+  min-height: clamp(280px, calc(100vh - 330px), 400px);
+  padding: 34px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e3eaf2, 0 30px 60px -40px rgba(13, 27, 62, 0.35);
+  transform-origin: left center;
+
+  &__num {
+    font-size: 88px;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(13, 27, 62, 0.25);
+  }
+  &__icon {
+    position: absolute;
+    top: 34px;
+    right: 34px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: $hv2-blue-soft;
+    color: $hv2-blue;
+  }
+  h3 { margin-top: auto !important; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: inherit; }
+  p { margin-top: 12px !important; font-size: 16px; line-height: 1.6; opacity: 0.8; }
+
+  &:nth-child(2) {
+    background: linear-gradient(160deg, $hv2-ink 0%, #0b4f8f 100%);
+    color: #fff;
+    .abv-value__num { -webkit-text-stroke-color: rgba(255, 255, 255, 0.35); }
+    .abv-value__icon { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  }
+  &:nth-child(3) { background: $hv2-blue-soft; }
+  &:nth-child(4) {
+    background: linear-gradient(150deg, #1aa3f0 0%, $hv2-blue-dark 100%);
+    color: #fff;
+    .abv-value__num { -webkit-text-stroke-color: rgba(255, 255, 255, 0.45); }
+    .abv-value__icon { background: #fff; color: $hv2-blue; }
+  }
+}
+
+// ---------- Founders ----------
+.abv-founders {
+  padding-top: 90px !important;
+  padding-bottom: 40px !important;
+
+  &__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+}
+
+@keyframes abv-spin { to { transform: rotate(360deg); } }
+
+.abv-founder {
+  perspective: 1200px;
+  border-radius: 32px;
+
+  &__inner {
+    height: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 36px;
+    border-radius: 32px;
+    color: #fff;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(60, 176, 242, 0.45) 0%, transparent 55%),
+      linear-gradient(160deg, $hv2-ink 0%, #0b4f8f 100%);
+    transform-style: preserve-3d;
+  }
+
+  &__photo {
+    position: relative;
+    width: 170px;
+    aspect-ratio: 1;
+    img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; padding: 6px; }
+  }
+  &__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #e8318a, #7b3fa0, #1592e0, #3cc4f5, #e8318a);
+    animation: abv-spin 9s linear infinite;
+    -webkit-mask: radial-gradient(circle, transparent 64%, #000 65%);
+    mask: radial-gradient(circle, transparent 64%, #000 65%);
+  }
+
+  &__role {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  h3 { margin-top: 12px !important; font-size: clamp(26px, 2.4vw, 34px); font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+  p { margin-top: 10px !important; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+}
+
+// ---------- Team ----------
+.abv-team {
+  padding: 90px 0 40px;
+  scroll-margin-top: 80px;
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 28px 22px;
+  }
+}
+
+.abv-member {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__photo {
+    margin-bottom: 12px;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    overflow: hidden;
+    background: $hv2-blue-soft;
+    box-shadow: 0 18px 34px -26px rgba(13, 27, 62, 0.55);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s;
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  }
+  @media (hover: hover) {
+    &:hover &__photo { transform: translateY(-6px); border-radius: 50%; }
+    &:hover &__photo img { transform: scale(1.06); }
+  }
+
+  strong { font-size: 17px; font-weight: 700; color: $hv2-ink; line-height: 1.3; }
+  span { font-size: 14px; line-height: 1.45; color: $hv2-muted; }
+}
+
+// ---------- Award ----------
+.abv-award-wrap { padding-top: 70px !important; padding-bottom: 90px !important; }
+
+@keyframes abv-sheen {
+  0%, 55% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(320%) skewX(-18deg); }
+}
+
+.abv-award {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 36px 40px;
+  border-radius: 32px;
+  background: linear-gradient(120deg, #fff7e6 0%, #fdf0d2 100%);
+  box-shadow: inset 0 0 0 1px #f3e0b5;
+
+  // A soft light sweeping across, every few seconds.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    animation: abv-sheen 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  &__logo {
+    // Wide tile: the logo is a horizontal wordmark.
+    width: 220px;
+    height: 112px;
+    border-radius: 24px;
+    // The Frost & Sullivan logo file is white artwork (made for the dark footer).
+    background: $hv2-ink;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    box-shadow: 0 14px 30px -20px rgba(120, 80, 0, 0.5);
+    img { width: 100%; height: auto; }
+  }
+  .hv2-eyebrow { color: #b07800; }
+  h2 { margin-top: 8px !important; font-size: clamp(22px, 2.3vw, 32px); font-weight: 700; letter-spacing: -0.02em; color: $hv2-ink; }
+  p { margin-top: 6px !important; font-size: 16px; color: $hv2-muted; }
+  &__trophy { font-size: 64px; color: #e0a100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abv-founder__ring, .abv-award::after { animation: none; }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199px) {
+  .abv-team__grid { grid-template-columns: repeat(4, 1fr); }
+  .abv-founder__inner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 991px) {
+  .abv-hero {
+    padding-top: 110px;
+    &__grid { grid-template-columns: 1fr; }
+  }
+  .abv-orbit { max-width: 460px; --face-inner: 70px; --face-middle: 52px; --face-outer: 46px; }
+
+  // Values: a vertical stack, no pinning.
+  .abv-values__track {
+    width: auto;
+    flex-direction: column;
+    padding: 0 12px !important;
+    max-width: 720px;
+    margin: 0 auto !important;
+  }
+  .abv-value { width: auto; min-height: 0; h3 { margin-top: 28px !important; } }
+
+  .abv-founders__grid { grid-template-columns: 1fr; }
+  .abv-founder__inner { grid-template-columns: auto 1fr; }
+  .abv-team__grid { grid-template-columns: repeat(3, 1fr); }
+
+  .abv-award { grid-template-columns: auto 1fr; }
+  .abv-award__trophy { display: none; }
+}
+
+@media (max-width: 575px) {
+  .abv-hero__actions .hv2-pill { flex: 1 1 100%; }
+  .abv-mission { padding-top: 64px; }
+  .abv-orbit { --face-inner: 56px; --face-middle: 42px; --face-outer: 36px; }
+
+
+  .abv-value { padding: 26px; &__num { font-size: 64px; } &__icon { top: 26px; right: 26px; } h3 { font-size: 24px; } }
+
+  .abv-founder__inner { grid-template-columns: 1fr; padding: 28px 24px; }
+  .abv-founder__photo { width: 130px; }
+
+  .abv-team__grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
+  .abv-member strong { font-size: 15px; }
+  .abv-member span { font-size: 13px; }
+
+  .abv-award { grid-template-columns: 1fr; padding: 28px 24px; gap: 18px; }
+  .abv-award__logo { width: 180px; height: 92px; }
+}

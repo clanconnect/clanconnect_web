@@ -1,4 +1,5 @@
-import FaqContainer from '@/components/pages/Faq/Faq';
+import FaqV2 from '@/components/pages/FaqV2';
+import { outfit } from '../fonts';
 
 const DESCRIPTION =
   'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -25,5 +26,5 @@ export const metadata = {
 };
 
 export default function FaqsPage() {
-  return <FaqContainer />;
+  return <FaqV2 className={outfit.className} />;
 }

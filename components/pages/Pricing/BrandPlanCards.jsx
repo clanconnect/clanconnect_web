@@ -11,7 +11,7 @@ import { zapPlanFeatures, zapPlanHeading } from "@/core/utility/zapPlanFeatures"
 const LOGIN_URL = "https://www.app.clanconnect.ai/login";
 
 // The app's BASIC_FEATURES / PAID_FEATURES (same wording).
-const BASIC_FEATURES = [
+export const BASIC_FEATURES = [
   {
     title: "Influencers",
     rows: [
@@ -44,7 +44,7 @@ const BASIC_FEATURES = [
   { title: "Clan Manager", rows: [{ label: "Dedicated Clan manager", value: false }] },
 ];
 
-const PAID_FEATURES = [
+export const PAID_FEATURES = [
   {
     title: "Influencers",
     rows: [

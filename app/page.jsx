@@ -1,4 +1,5 @@
-import HomeContainer from '@/components/pages/Home';
+import HomeV2 from '@/components/pages/HomeV2';
+import { outfit } from './fonts';
 
 const DESCRIPTION =
   'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -25,5 +26,5 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  return <HomeContainer />;
+  return <HomeV2 className={outfit.className} />;
 }

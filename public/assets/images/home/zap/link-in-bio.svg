@@ -1,0 +1,22 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="url(#paint0_linear_link_in_bio)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="3" width="28" height="42" rx="5"/>
+<circle cx="24" cy="16.5" r="6.5"/>
+<circle cx="24" cy="14.8" r="2"/>
+<path d="M19.8 21.4C20.6 19.4 22.2 18.4 24 18.4C25.8 18.4 27.4 19.4 28.2 21.4"/>
+<path d="M21 28H31"/>
+<path d="M21 33H31"/>
+<path d="M21 38H31"/>
+</g>
+<g fill="url(#paint0_linear_link_in_bio)">
+<circle cx="16.8" cy="28" r="1.5"/>
+<circle cx="16.8" cy="33" r="1.5"/>
+<circle cx="16.8" cy="38" r="1.5"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_link_in_bio" x1="24" y1="3" x2="24" y2="45" gradientUnits="userSpaceOnUse">
+<stop stop-color="#85329A"/>
+<stop offset="1" stop-color="#477CCA"/>
+</linearGradient>
+</defs>
+</svg>

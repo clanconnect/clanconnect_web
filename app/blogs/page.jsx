@@ -1,4 +1,5 @@
-import StaticBlogPage from '@/components/pages/Blogs';
+import BlogsV2 from '@/components/pages/BlogsV2';
+import { outfit } from '../fonts';
 
 const DESCRIPTION =
   'ClanConnect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -25,5 +26,5 @@ export const metadata = {
 };
 
 export default function BlogsPage() {
-  return <StaticBlogPage />;
+  return <BlogsV2 className={outfit.className} />;
 }

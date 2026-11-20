@@ -1,4 +1,5 @@
-import Pricing from '@/components/pages/Pricing/Pricing';
+import PricingV2 from '@/components/pages/PricingV2';
+import { outfit } from '../fonts';
 
 const DESCRIPTION =
   'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
@@ -25,5 +26,5 @@ export const metadata = {
 };
 
 export default function PricingPage() {
-  return <Pricing />;
+  return <PricingV2 className={outfit.className} />;
 }

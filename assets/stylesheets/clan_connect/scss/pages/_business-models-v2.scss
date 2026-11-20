@@ -1,0 +1,305 @@
+// Business models (components/pages/OurBusinessModal/BusinessModelsView). Deliberately
+// light: it reuses the shared pieces of the other redesigned pages (.csv-filters chips,
+// .csv-feature dark card, .csv-metrics, .bv2-list__head titles, .csv-card__logo) and only
+// adds spacing and the few bits those don't cover.
+
+// ---------- Hero (as Blogs / News) ----------
+.bm2-hero {
+  padding: 130px 0 10px;
+  .hv2-title { margin-top: 20px; }
+  &__text {
+    margin-top: 18px !important;
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: $hv2-muted;
+    strong { color: $hv2-ink; }
+  }
+}
+
+// Chip rows sit inline (not full width) and breathe.
+.bm2-chips {
+  width: max-content;
+  max-width: 100%;
+  margin: 36px 0 0;
+  button, a { color: $hv2-muted; }
+  // .csv-filters styles <button>s; the model chips are links, so give them the same shape.
+  a {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.25s;
+    &:hover { color: $hv2-ink; }
+    &:focus-visible { outline: 3px solid $hv2-blue; outline-offset: -3px; }
+  }
+  .is-active, .is-active:hover { color: #fff; }
+}
+.bm2-hero .bm2-chips { margin-top: 40px; }
+
+// ---------- Sections ----------
+.bm2-section {
+  padding-top: 100px !important;
+  &:last-child { padding-bottom: 120px !important; }
+}
+
+.bm2-head {
+  align-items: flex-end;
+  &__aside {
+    max-width: 360px;
+    text-align: right;
+    p { font-size: 16px; line-height: 1.55; color: $hv2-muted; }
+  }
+}
+
+// ---------- Prepaid ----------
+.bm2-section .bm2-chips { margin-top: 36px; }
+
+// Dark feature card: copy left, package illustration right.
+.bm2-feature {
+  margin-top: 28px;
+  min-height: 360px;
+  &__copy {
+    h2 { margin-top: 18px !important; }
+  }
+  &__price { margin-top: 8px !important; font-size: 22px; font-weight: 700; color: #7fd2ff; }
+  &__desc { margin-top: 16px !important; max-width: 440px; font-size: 16px; line-height: 1.65; color: rgba(255, 255, 255, 0.75); }
+  &__art {
+    align-self: end;
+    margin-bottom: -56px;
+    img { display: block; width: 100%; max-height: 340px; object-fit: contain; object-position: bottom; }
+  }
+}
+
+.bm2-plans {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 28px !important;
+  &--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+// Plans carousel (react-slick): equal-height slides with a 24px gutter, controls below.
+.bm2-carousel {
+  margin-top: 28px;
+  .slick-list { margin: 0 -12px; padding: 8px 0 14px; } // room for the hover lift and shadow
+  .slick-track { display: flex; margin-left: 0; }
+  .slick-slide { height: auto; > div { height: 100%; } }
+  &__slide { height: 100%; padding: 0 12px; }
+  .bm2-plan { height: 100%; }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  &__count { margin-right: 8px; font-size: 14px; font-weight: 600; color: $hv2-muted; font-variant-numeric: tabular-nums; }
+  &__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #d6e0ec;
+    color: $hv2-ink;
+    font-size: 18px;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s, opacity 0.25s;
+    &:hover:not(:disabled) { background: $hv2-ink; color: #fff; box-shadow: none; }
+    &:disabled { opacity: 0.35; cursor: default; }
+    &:focus-visible { outline: 3px solid $hv2-blue; outline-offset: 2px; }
+  }
+}
+
+.bm2-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 36px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e3eaf2, 0 24px 40px -34px rgba(13, 27, 62, 0.5);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+  &:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px #cfe3f4, 0 34px 50px -34px rgba(13, 27, 62, 0.45); }
+  &.is-flagged { box-shadow: inset 0 0 0 2px $hv2-blue, 0 24px 40px -34px rgba(13, 27, 62, 0.5); }
+
+  &__badge {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: $hv2-blue-soft;
+    color: $hv2-blue;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: $hv2-ink; }
+  &__desc { margin-top: 8px !important; max-width: 420px; font-size: 15px; line-height: 1.6; color: $hv2-muted; }
+  &__metrics {
+    margin: 28px 0 0 !important;
+    gap: 14px 36px;
+    dd { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    dt { font-size: 13px; }
+  }
+  &__mix { margin-top: 18px !important; font-size: 13px; color: $hv2-muted; text-transform: none; }
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 28px;
+    button { border: 0; }
+  }
+  &__price {
+    margin-top: 28px !important;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: $hv2-ink;
+    font-variant-numeric: tabular-nums;
+    small { font-size: 13px; font-weight: 500; letter-spacing: 0; color: $hv2-muted; }
+  }
+  &__foot &__price { margin-top: 0 !important; }
+}
+
+.bm2-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+  p { font-size: 17px; font-weight: 600; color: $hv2-ink; span { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: $hv2-muted; } }
+}
+
+.bm2-cases {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 40px !important;
+}
+.bm2-case {
+  display: block;
+  color: inherit;
+  &:hover { color: inherit; }
+  &__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 26px;
+    overflow: hidden;
+    background: $hv2-blue-soft;
+    box-shadow: 0 24px 40px -32px rgba(13, 27, 62, 0.6);
+    > img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  }
+  &:hover &__media > img { transform: scale(1.05); }
+  &__metrics { margin-top: 18px !important; padding: 0 4px; }
+}
+
+// ---------- Self-served ----------
+.bm2-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  strong { font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: $hv2-blue; }
+  span { margin-top: 6px; font-size: 14px; color: $hv2-muted; }
+}
+.bm2-lead {
+  max-width: 760px;
+  margin-top: 40px !important;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #2b3a55;
+}
+.bm2-subhead {
+  margin-top: 64px !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $hv2-muted;
+}
+.bm2-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 56px;
+  margin-top: 26px !important;
+  li { display: flex; gap: 14px; font-size: 17px; line-height: 1.55; color: $hv2-ink; }
+  i {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $hv2-blue-soft;
+    color: $hv2-blue;
+    font-size: 15px;
+  }
+}
+.bm2-terms {
+  ol { max-width: 760px; margin: 20px 0 0 !important; padding-left: 20px !important; list-style: decimal !important; }
+  li { margin-bottom: 10px; font-size: 15px; line-height: 1.6; color: $hv2-muted; }
+  a { color: $hv2-blue; text-decoration: underline; text-underline-offset: 3px; }
+}
+.bm2-cta { margin-top: 48px; }
+
+// ---------- Managed ----------
+.bm2-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 44px !important;
+}
+.bm2-option {
+  padding: 36px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e3eaf2, 0 24px 40px -34px rgba(13, 27, 62, 0.5);
+  &__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: $hv2-blue-soft; color: $hv2-blue; font-size: 22px; }
+  h3 { margin-top: 26px !important; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: $hv2-ink; }
+  p { margin-top: 12px !important; font-size: 16px; line-height: 1.65; color: $hv2-muted; }
+}
+.bm2-note { max-width: 760px; margin-top: 36px !important; font-size: 15px; line-height: 1.6; color: $hv2-muted; }
+
+// Loading placeholders
+.bm2-skeleton {
+  background: linear-gradient(90deg, #eef3f8, #f7fafd, #eef3f8) !important;
+  background-size: 200% 100% !important;
+  animation: bm2-shimmer 1.4s linear infinite;
+  box-shadow: none !important;
+  &.bm2-chips { height: 56px; width: 100%; border-radius: 999px; }
+  &.bm2-plan { min-height: 380px; }
+}
+@keyframes bm2-shimmer { to { background-position: -200% 0; } }
+
+// ---------- Responsive ----------
+@media (max-width: 991px) {
+  .bm2-hero { padding-top: 110px; }
+  .bm2-section { padding-top: 72px !important; }
+  .bm2-head__aside { max-width: none; text-align: left; }
+  .bm2-figure { align-items: flex-start; }
+  .bm2-feature__art { margin-bottom: -28px; img { max-height: 260px; } }
+  .bm2-plans, .bm2-plans--3 { grid-template-columns: 1fr; }
+  .bm2-features { grid-template-columns: 1fr; }
+  .bm2-options { grid-template-columns: 1fr; }
+  .bm2-cases { grid-template-columns: 1fr; }
+}
+@media (max-width: 575px) {
+  .bm2-plan, .bm2-option { padding: 26px; }
+  .bm2-plan__badge { position: static; align-self: flex-start; margin-bottom: 14px; }
+  .bm2-lead { font-size: 17px; }
+}
