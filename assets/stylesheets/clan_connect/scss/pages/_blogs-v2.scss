@@ -371,6 +371,18 @@
 }
 
 // ---------- Responsive ----------
+// Laptops: size the cover deck from the screen height so the cards, caption and arrows
+// fit the first screen (the deck is ~16:11 plus ~170px of fan, caption and arrows).
+@media (min-width: 992px) {
+  .bv2-deck { width: 100%; max-width: max(400px, calc((100svh - 300px) * 1.45)); justify-self: center; }
+}
+@media (min-width: 992px) and (max-height: 820px) {
+  .bv2-hero { padding-top: 100px; }
+  .hv2 .bv2-hero .hv2-title--xl { font-size: clamp(38px, 4.4vw, 64px); }
+  .bv2-hero .hv2-title { margin-top: 14px; }
+  .bv2-deck { padding-top: 56px; }
+}
+
 @media (max-width: 991px) {
   .bv2-hero { padding-top: 110px; }
   .bv2-hero__grid { grid-template-columns: 1fr; gap: 24px; }

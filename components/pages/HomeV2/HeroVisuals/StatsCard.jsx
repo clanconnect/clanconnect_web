@@ -67,8 +67,8 @@ const StatsCard = ({ children }) => {
                     </div>
                   )}
                 </dl>
-                <Link to={item.href} className="hv2-stats-card__link">
-                  Read the case study <i className="bi bi-arrow-right" aria-hidden="true" />
+                <Link to={item.href} className="hv2-stats-card__link" aria-label={`Read the ${item.brand} case study`}>
+                  <span>Read the case study</span> <i className="bi bi-arrow-right" aria-hidden="true" />
                 </Link>
               </>
             ) : (

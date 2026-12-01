@@ -162,8 +162,11 @@ $cc-muted: #4a5674;
   }
 }
 
-@media (max-width: 1199px) {
-  .cc-header__text-link { display: none; }
+// Small laptops: tighten the nav so Login / Sign Up still fit. They only drop out when
+// the header also carries the Request a demo button (CTA style D).
+@media (min-width: 992px) and (max-width: 1199px) {
+  .cc-header__nav a { padding: 9px 12px; }
+  .cc-header__actions:has(.cc-header__quick) .cc-header__text-link { display: none; }
 }
 @media (max-width: 991px) {
   .cc-header {
@@ -177,6 +180,14 @@ $cc-muted: #4a5674;
 }
 
 // ---------- Footer ----------
+// Same side gutter as the redesigned pages (.hv2 .container in pages/_home-v2.scss), so
+// the footer doesn't touch the screen edge on ~1200-1330px laptops.
+@media (min-width: 992px) {
+  .cc-footer .container { max-width: 1320px; padding-inline: clamp(24px, 3vw, 40px); }
+}
+@media (min-width: 992px) and (max-width: 1349px) {
+  html[data-cta='h'] .cc-footer .container { padding-right: 54px; }
+}
 .cc-footer {
   position: relative;
   overflow: hidden;
@@ -372,7 +383,9 @@ $cc-muted: #4a5674;
 // Light theme so the real logo sits on its intended background. The scene (orbit,
 // notifications, hearts) is CSS so it runs from first paint; GSAP owns counter + exit.
 // Layers: CSS animates the outer wrappers, GSAP only touches the innermost ones.
-$cc-orbit-r: clamp(118px, 17vw, 190px);
+// Sized from the smaller of width and height, so short laptop screens (e.g. 1280x550)
+// keep the orbit clear of the top edge and of the counter at the bottom.
+$cc-orbit-r: clamp(118px, min(17vw, 25vh), 190px);
 
 .cc-loader {
   position: fixed;
@@ -413,7 +426,7 @@ $cc-orbit-r: clamp(118px, 17vw, 190px);
     position: absolute;
     left: 0;
     top: 0;
-    width: clamp(150px, 18vw, 220px);
+    width: clamp(130px, min(18vw, 27vh), 220px);
     translate: -50% -50%;
 
     img {
@@ -514,16 +527,18 @@ $cc-orbit-r: clamp(118px, 17vw, 190px);
       background: $cc-blue;
     }
 
-    &--tl { right: calc(#{$cc-orbit-r} + 40px); top: -120px; i { background: #8b5cf6; } }
-    &--tr { left: calc(#{$cc-orbit-r} + 40px); top: -70px; i { background: #22b573; } }
-    &--bl { right: calc(#{$cc-orbit-r} + 30px); top: 60px; i { background: #ff4f6d; } }
-    &--br { left: calc(#{$cc-orbit-r} + 30px); top: 110px; i { background: #f5a623; } }
+    // Heights follow the orbit radius so the notes stay level with it at any size.
+    &--tl { right: calc(#{$cc-orbit-r} + 40px); top: calc(-0.63 * #{$cc-orbit-r}); i { background: #8b5cf6; } }
+    &--tr { left: calc(#{$cc-orbit-r} + 40px); top: calc(-0.37 * #{$cc-orbit-r}); i { background: #22b573; } }
+    &--bl { right: calc(#{$cc-orbit-r} + 30px); top: calc(0.32 * #{$cc-orbit-r}); i { background: #ff4f6d; } }
+    &--br { left: calc(#{$cc-orbit-r} + 30px); top: calc(0.58 * #{$cc-orbit-r}); i { background: #f5a623; } }
   }
 
   // ---- floating hearts (live-stream style)
   &__hearts {
     position: absolute;
-    right: clamp(24px, 8vw, 120px);
+    // Pushed toward the edge on smaller screens so they don't drift over the notes.
+    right: clamp(12px, calc(10vw - 60px), 120px);
     bottom: 90px;
     width: 80px;
     height: 60vh;
@@ -572,7 +587,7 @@ $cc-orbit-r: clamp(118px, 17vw, 190px);
     padding: 0 clamp(20px, 4vw, 56px);
   }
   &__count {
-    font-size: clamp(56px, 9vw, 120px);
+    font-size: clamp(48px, min(9vw, 15vh), 120px);
     font-weight: 300;
     line-height: 0.85;
     letter-spacing: -0.04em;

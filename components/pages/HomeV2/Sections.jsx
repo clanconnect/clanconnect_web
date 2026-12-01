@@ -25,7 +25,9 @@ export const TrustedBy = () => (
                 <img
                   {...optimizedImg(b.src, 130, { srcSet: b.srcSet })}
                   alt={copy === 1 ? '' : b.title}
-                  loading="lazy"
+                  width={130}
+                  height={52}
+                  decoding="async"
                 />
               </li>
             ))}
