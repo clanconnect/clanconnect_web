@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { SplitTitle, PillLink } from '../HomeV2/Title';
 import { EASE, fadeUp, stagger, MOTION_OK, pauseOffscreen, useIsomorphicLayoutEffect } from '../HomeV2/motion';
 import { hero, orbit } from './content';
+import { optimizedImg } from '@/components/ui/Img';
 
 /** "Influencer marketing that's ___": the last word flips through the list (Framer Motion). */
 const WordFlip = () => {
@@ -91,7 +92,7 @@ const ClanOrbit = () => {
               <span key={src} className="abv-orbit__slot" style={{ transform: `rotate(${angle}deg)` }}>
                 <span className="abv-orbit__face" data-angle={angle}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} alt="" loading="eager" draggable="false" />
+                  <img {...optimizedImg(src, 80)} alt="" loading="eager" draggable="false" />
                 </span>
               </span>
             );
@@ -102,7 +103,7 @@ const ClanOrbit = () => {
         <span className="abv-orbit__pulse" />
         <span className="abv-orbit__pulse" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={orbit.mark} alt="" />
+        <img {...optimizedImg(orbit.mark, 60)} alt="" />
       </div>
     </div>
   );

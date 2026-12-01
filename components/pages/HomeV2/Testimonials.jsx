@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { testimonialGroups, DEMO_URL, APP_URL } from './content';
 import { fadeUp, stagger, inView, EASE } from './motion';
 import { SplitTitle, PillLink } from './Title';
+import { optimizedImg } from '@/components/ui/Img';
 
 /**
  * Testimonials with a Brands / Creators switch. Manual only (no autoplay): the
@@ -75,13 +76,13 @@ export const Testimonials = ({ only }) => {
               </blockquote>
               <figcaption className="hv2-testimonial__person">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t.avatar} alt="" loading="lazy" />
+                <img {...optimizedImg(t.avatar, 64)} alt="" loading="lazy" />
                 <div>
                   <strong>{t.name}</strong>
                   <span>{t.role}</span>
                   {t.logo && t.logo !== t.avatar && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img className="hv2-testimonial__logo" src={t.logo} alt="" loading="lazy" />
+                    <img className="hv2-testimonial__logo" {...optimizedImg(t.logo, 128)} alt="" loading="lazy" />
                   )}
                 </div>
               </figcaption>

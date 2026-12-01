@@ -20,7 +20,7 @@
  * components.
  */
 import React from "react";
-import NextImage from "next/image";
+import NextImage, { getImageProps } from "next/image";
 import manifest from "@/lib/generated/image-manifest.json";
 
 const isRemote = (src) => /^https?:\/\//i.test(src);
@@ -31,6 +31,69 @@ export function getIntrinsicSize(src) {
   const key = src.split(/[?#]/)[0];
   const dims = manifest[key] || manifest[`/${key.replace(/^\/+/, "")}`];
   return dims ? { width: dims[0], height: dims[1] } : null;
+}
+
+/**
+ * Props for a plain <img> that loads through the Next image optimizer (AVIF/WebP,
+ * resized), without changing the markup or CSS around it:
+ *
+ *   <img {...optimizedImg(src, 120)} alt="" loading="lazy" />
+ *
+ * `display` is the widest the image is ever shown, in CSS px. Pass the old
+ * `srcSet` ("logo@2x.png 2x, logo@3x.png 3x") when there is one: its largest file
+ * becomes the optimizer's source. `cover` is the box height for an object-fit: cover
+ * photo: a photo wider than its box is drawn at that height, so it needs
+ * height * aspect px of width, not just the box width. `remote: true` optimizes an
+ * https image from a host in next.config's remotePatterns (our S3 buckets); its size
+ * is unknown, so it should sit in a box that CSS sizes.
+ *
+ * Layout is unchanged: a fixed px `sizes` lays the image out at
+ * min(display, the widest its old files ever laid out at, i.e. width / density), so
+ * logos sized only by max-width/max-height keep their size (no x-descriptor quirk,
+ * see Img below). The old sets are not consistent (some 3x files are the 2x or 1x
+ * file), hence the max over all of them. Remote, SVG or unmeasured sources come
+ * back unchanged.
+ */
+export function optimizedImg(src, display, { srcSet, cover, remote = false } = {}) {
+  if (remote && /^https:\/\//i.test(src || "")) {
+    const { props } = getImageProps({ src, alt: "", fill: true, sizes: `${Math.round(display)}px` });
+    return { ...trimSrcSet(props.srcSet, display, Infinity), sizes: props.sizes };
+  }
+  const files = [{ path: src, density: 1 }].concat(
+    (srcSet || "")
+      .split(",")
+      .map((c) => c.trim().split(/\s+/))
+      .filter(([path, d]) => path && /^\d+(\.\d+)?x$/.test(d || ""))
+      .map(([path, d]) => ({ path, density: parseFloat(d) }))
+  );
+  const measured = files
+    .map((f) => ({ ...f, size: /\.svg(?:[?#]|$)/i.test(f.path) ? null : getIntrinsicSize(f.path) }))
+    .filter((f) => f.size);
+  if (!measured.length || !measured.some((f) => f.path === src)) return { src, srcSet };
+
+  const best = measured.reduce((a, b) => (b.size.width > a.size.width ? b : a));
+  const laidOut = Math.max(...measured.map((f) => f.size.width / f.density));
+  const needed = cover ? Math.max(display, (cover * best.size.width) / best.size.height) : display;
+  const cssWidth = Math.max(1, Math.round(Math.min(needed, laidOut)));
+  const { props } = getImageProps({
+    src: best.path,
+    alt: "",
+    width: best.size.width,
+    height: best.size.height,
+    sizes: `${cssWidth}px`,
+  });
+  return { ...trimSrcSet(props.srcSet, cssWidth, best.size.width), sizes: props.sizes };
+}
+
+// Next lists every configured width; keep only the 1x/2x/3x screen candidates
+// (never past the source's own width, which the optimizer will not upscale).
+function trimSrcSet(srcSet, cssWidth, maxWidth) {
+  const all = srcSet.split(", ").map((entry) => ({ entry, w: parseInt(entry.slice(entry.lastIndexOf(" ") + 1), 10) }));
+  const pick = (target) => all.find((c) => c.w >= Math.min(target, maxWidth)) || all[all.length - 1];
+  return {
+    src: pick(cssWidth * 2).entry.split(" ")[0],
+    srcSet: [...new Set([1, 2, 3].map((dpr) => pick(cssWidth * dpr).entry))].join(", "),
+  };
 }
 
 const RawImg = ({ src, alt, priority, className, style, ...rest }) => (

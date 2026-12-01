@@ -7,6 +7,7 @@ import { appDownload } from './content';
 import { STORE_BADGES, detectStore } from '@/lib/storeLinks';
 import { EASE, fadeUp, stagger, inView, MOTION_OK, pauseOffscreen, useIsomorphicLayoutEffect } from './motion';
 import { SplitTitle } from './Title';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,7 +118,7 @@ const AppDownload = ({ only }) => {
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.src} alt={b.alt} width="186" height="55" loading="lazy" />
+                <img {...optimizedImg(b.src, 186)} alt={b.alt} width="186" height="55" loading="lazy" />
                 {device === b.key && <span className="hv2-app__yours">For your phone</span>}
               </motion.a>
             ))}
@@ -148,7 +149,7 @@ const AppDownload = ({ only }) => {
                       transition={{ duration: 0.9, ease: EASE, delay: 0.1 + slot * 0.1 }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.src} alt={p.alt} loading="lazy" />
+                      <img {...optimizedImg(p.src, 300)} alt={p.alt} loading="lazy" />
                     </motion.div>
                   </AnimatePresence>
                 </div>

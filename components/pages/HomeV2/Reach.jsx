@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { reach } from './content';
 import { CountUp } from './Sections';
 import { EASE, fadeUp, stagger, inView, MOTION_OK, pauseOffscreen, useIsomorphicLayoutEffect } from './motion';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,7 +163,7 @@ const Reach = () => {
 
           <figure className="hv2-reach__hero">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={reach.hero.src} alt={reach.hero.alt} loading="lazy" />
+            <img {...optimizedImg(reach.hero.src, 320)} alt={reach.hero.alt} loading="lazy" />
             <span className="hv2-reach__live">
               <i className="bi bi-play-fill" aria-hidden="true" />
             </span>
@@ -173,7 +174,7 @@ const Reach = () => {
               <div className="hv2-reach__drift">
                 {s.kind === 'face' && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={s.src} alt="" loading="lazy" />
+                  <img {...optimizedImg(s.src, 128)} alt="" loading="lazy" />
                 )}
                 {s.kind === 'icon' && <i className={`bi ${s.icon}`} aria-label={s.label} role="img" />}
                 {s.kind === 'chip' && <span>{s.label}</span>}

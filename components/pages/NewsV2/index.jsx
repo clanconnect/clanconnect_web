@@ -7,6 +7,7 @@ import { SplitTitle } from '../HomeV2/Title';
 import { CountUp } from '../HomeV2/Sections';
 import { EASE, fadeUp, stagger, inView, MOTION_OK, useIsomorphicLayoutEffect } from '../HomeV2/motion';
 import { stories, latest, years, outlets, totals, span, hero } from './content';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +17,7 @@ const PARALLAX_OK = `${MOTION_OK} and (min-width: 768px)`;
  * Story image. Most are hotlinked from the publications, so if one fails (or a story
  * has none) it falls back to a branded tile with the publication's name.
  */
-const Thumb = ({ s, eager }) => {
+const Thumb = ({ s, eager, px = 150 }) => {
   const [broken, setBroken] = useState(false);
   if (!s.image || broken) {
     return (
@@ -27,7 +28,16 @@ const Thumb = ({ s, eager }) => {
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={s.image} alt="" loading={eager ? 'eager' : 'lazy'} referrerPolicy="no-referrer" onError={() => setBroken(true)} />;
+  // Local images go through the optimizer; remote press images come back unchanged.
+  return (
+    <img
+      {...optimizedImg(s.image, px, { cover: px === 150 ? 150 : Math.round(px * 0.625) })}
+      alt=""
+      loading={eager ? 'eager' : 'lazy'}
+      referrerPolicy="no-referrer"
+      onError={() => setBroken(true)}
+    />
+  );
 };
 
 /** Publication names drifting sideways in two rows going opposite ways (CSS marquee). */
@@ -130,7 +140,7 @@ const Featured = () => {
             className="nv2-feature__media"
             variants={{ hidden: { opacity: 0, scale: 0.92, y: 30 }, show: { opacity: 1, scale: 1, y: 0, transition: { duration: 1, ease: EASE } } }}
           >
-            <Thumb s={s} eager />
+            <Thumb s={s} eager px={600} />
           </motion.div>
         </div>
         <div className="nv2-feature__copy">

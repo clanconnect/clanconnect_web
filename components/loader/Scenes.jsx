@@ -12,6 +12,8 @@
  * Progress is exposed to CSS as --p (0-100) on the loader root.
  */
 
+import { optimizedImg } from '@/components/ui/Img';
+
 const LOGO = '/assets/images/clan-logo-lg.png';
 const AV = '/assets/images/testimonial-img';
 
@@ -29,7 +31,7 @@ const Logo = ({ pulse = true }) => (
     {pulse && <span className="cc-loader__pulse" />}
     {/* The intro animation is on the img, so GSAP can own the wrapper's transform. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={LOGO} alt="" fetchPriority="high" />
+    <img {...optimizedImg(LOGO, 280)} alt="" fetchPriority="high" />
   </div>
 );
 
@@ -73,7 +75,7 @@ export const OrbitScene = () => (
                 <div className={`cc-loader__bubble cc-loader__bubble--${o.kind} cc-loader__fx`}>
                   {o.kind === 'face' ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={o.src} alt="" />
+                    <img {...optimizedImg(o.src, 72)} alt="" />
                   ) : (
                     <i className={`bi ${o.icon}`} />
                   )}

@@ -331,8 +331,12 @@ $cc-muted: #4a5674;
       place-items: center;
       background: rgba(255, 255, 255, 0.08);
       font-size: 16px;
-      transition: background-color 0.2s, color 0.2s, transform 0.2s;
-      &:hover { background: $cc-blue; color: #fff; transform: translateY(-2px); }
+      transition: background-color 0.2s, color 0.2s;
+      // Lift the icon, not the link: moving the link would pull its edge out from under
+      // a pointer resting on the bottom of it, and the hover would flicker.
+      svg { transition: transform 0.2s; }
+      &:hover { background: $cc-blue; color: #fff; }
+      &:hover svg { transform: translateY(-2px); }
     }
   }
 
@@ -349,6 +353,7 @@ $cc-muted: #4a5674;
     -webkit-background-clip: text;
     background-clip: text;
     user-select: none;
+    pointer-events: none; // decorative; its tall line box overlaps the Follow Us icons above
   }
 }
 

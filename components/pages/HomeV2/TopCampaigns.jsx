@@ -7,6 +7,7 @@ import { Link } from '@/lib/router';
 import { topCampaigns } from './content';
 import { SplitTitle, PillLink } from './Title';
 import { EASE, fadeUp, stagger, inView, MOTION_OK, useIsomorphicLayoutEffect } from './motion';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,7 @@ const CampaignCard = ({ item, area }) => (
       <Link to={item.href} className="hv2-top__link" aria-label={`${item.title} case study, ${item.views} views`}>
         <div className="hv2-top__media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.image} alt="" loading="lazy" />
+          <img {...optimizedImg(item.image, 480)} alt="" loading="lazy" />
         </div>
         <div className="hv2-top__bar">
           <span>

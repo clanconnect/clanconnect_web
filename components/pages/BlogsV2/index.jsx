@@ -7,6 +7,7 @@ import { Link } from '@/lib/router';
 import { SplitTitle, PillLink } from '../HomeV2/Title';
 import { EASE, fadeUp, stagger, inView, MOTION_OK, useIsomorphicLayoutEffect } from '../HomeV2/motion';
 import { posts, featured, rest, hero } from './content';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,8 +48,12 @@ const Meta = ({ p }) => (
   </p>
 );
 
+// Widest each cover is shown (CSS px), and its box height for object-fit: cover (parallax adds 16%).
+const COVER = { deck: [600, 420], feature: [680, 520], card: [440, 300] };
 // eslint-disable-next-line @next/next/no-img-element
-const Cover = ({ p, eager }) => <img src={p.image} alt="" loading={eager ? 'eager' : 'lazy'} draggable="false" />;
+const Cover = ({ p, eager, slot = 'card' }) => (
+  <img {...optimizedImg(p.image, COVER[slot][0], { cover: COVER[slot][1] })} alt="" loading={eager ? 'eager' : 'lazy'} draggable="false" />
+);
 
 /**
  * Hero deck: the latest covers stacked like cards. Every few seconds the top card
@@ -137,7 +142,7 @@ const CoverDeck = () => {
                     }
               }
             >
-              <Cover p={p} eager={depth < 3} />
+              <Cover p={p} eager={depth < 3} slot="deck" />
             </motion.div>
           );
         })}
@@ -211,7 +216,7 @@ const Featured = () => {
       <motion.article className="bv2-feature" variants={stagger(0.1, 0.15)} {...inView}>
         <motion.div ref={frame} className="bv2-feature__media" variants={wipe}>
           <Link to={p.href} tabIndex={-1} aria-hidden="true" className="bv2-parallax">
-            <Cover p={p} eager />
+            <Cover p={p} eager slot="feature" />
           </Link>
         </motion.div>
         <div className="bv2-feature__copy">

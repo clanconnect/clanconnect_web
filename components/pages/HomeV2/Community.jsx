@@ -6,13 +6,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { community, influencerPoints, APP_URL } from './content';
 import { SplitTitle, PillLink } from './Title';
 import { fadeUp, stagger, inView, MOTION_OK, pauseOffscreen, useIsomorphicLayoutEffect } from './motion';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Card = ({ card, hidden }) => (
   <div className={`hv2-comm__card hv2-comm__card--${card.tone}`}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={card.src} alt={hidden ? '' : card.alt} loading="lazy" draggable="false" />
+    <img {...optimizedImg(card.src, 240)} alt={hidden ? '' : card.alt} loading="lazy" draggable="false" />
   </div>
 );
 

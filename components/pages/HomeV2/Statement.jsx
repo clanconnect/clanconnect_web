@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitTitle, PillLink, titleText } from './Title';
 import { statement } from './content';
 import { EASE, MOTION_OK, useIsomorphicLayoutEffect } from './motion';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,7 +70,7 @@ const Statement = () => {
             <div className="hv2-stmt__avatars">
               {proof.avatars.map((src) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" loading="lazy" />
+                <img key={src} {...optimizedImg(src, 64)} alt="" loading="lazy" />
               ))}
             </div>
             <strong className="hv2-stmt__proof-text">

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, animate, useInView, useReducedMotion } from 'framer-motion';
 import { Link } from '@/lib/router';
+import { optimizedImg } from '@/components/ui/Img';
 import { trustedBrands, features, stats, DEMO_URL } from './content';
 import { fadeUp, stagger, inView } from './motion';
 import { SplitTitle, PillLink } from './Title';
@@ -21,7 +22,11 @@ export const TrustedBy = () => (
             {trustedBrands.map((b) => (
               <li key={b.key}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.src} srcSet={b.srcSet} alt={copy === 1 ? '' : b.title} loading="lazy" />
+                <img
+                  {...optimizedImg(b.src, 130, { srcSet: b.srcSet })}
+                  alt={copy === 1 ? '' : b.title}
+                  loading="lazy"
+                />
               </li>
             ))}
           </ul>

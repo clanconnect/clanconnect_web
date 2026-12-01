@@ -8,6 +8,7 @@ import { EASE, fadeUp, stagger, inView, MOTION_OK, useIsomorphicLayoutEffect } f
 
 gsap.registerPlugin(ScrollTrigger);
 import { founders, teamGroups, award } from './content';
+import { optimizedImg } from '@/components/ui/Img';
 
 /**
  * Founder card. Framer Motion: the card wipes in from the bottom. GSAP quickTo: the
@@ -50,7 +51,7 @@ const FounderCard = ({ f, i }) => {
         <div className="abv-founder__photo">
           <span className="abv-founder__ring" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={f.src} alt={`${f.name}, ${f.role}`} loading="lazy" />
+          <img {...optimizedImg(f.src, 180, { cover: 180 })} alt={`${f.name}, ${f.role}`} loading="lazy" />
         </div>
         <div className="abv-founder__text">
           <span className="abv-founder__role">{f.role}</span>
@@ -167,7 +168,7 @@ export const Team = () => {
               >
                 <div className="abv-member__photo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.src} alt="" loading="lazy" />
+                  <img {...optimizedImg(m.src, 240, { cover: 240 })} alt="" loading="lazy" />
                 </div>
                 <strong>{m.name}</strong>
                 <span>{m.role}</span>
@@ -186,7 +187,7 @@ export const Award = () => (
     <motion.div className="abv-award" variants={stagger(0.1)} {...inView}>
       <motion.span className="abv-award__logo" variants={fadeUp}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={award.logo} alt={award.by} loading="lazy" />
+        <img {...optimizedImg(award.logo, 190)} alt={award.by} loading="lazy" />
       </motion.span>
       <motion.div variants={fadeUp}>
         <span className="hv2-eyebrow">Recognition</span>

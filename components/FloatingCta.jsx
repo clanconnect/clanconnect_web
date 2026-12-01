@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import { usePathname } from 'next/navigation';
 import { Link } from '@/lib/router';
 import { CTA_VARIANTS, useCtaVariant } from './ctaVariant';
+import { optimizedImg } from '@/components/ui/Img';
 
 const DEMO_URL = 'https://www.app.clanconnect.ai/request-a-demo';
 const MARK = '/assets/images/clanfav-logo.png';
@@ -308,7 +309,7 @@ const FloatingCta = () => {
         >
           <span className="cc-bdock__brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={MARK} alt="" width="28" height="28" />
+            <img {...optimizedImg(MARK, 28)} alt="" width="28" height="28" />
             <span>
               <strong>Start free</strong>
               <small>Brands &amp; creators</small>
@@ -366,7 +367,7 @@ const FloatingCta = () => {
           </motion.div>
           <motion.span className="cc-chat__avatar" aria-hidden="true" {...rise(0)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={MARK} alt="" width="34" height="34" />
+            <img {...optimizedImg(MARK, 34)} alt="" width="34" height="34" />
             <span className="cc-chat__online" />
           </motion.span>
         </aside>

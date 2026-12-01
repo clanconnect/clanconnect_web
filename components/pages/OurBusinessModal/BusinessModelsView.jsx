@@ -6,6 +6,7 @@ import { Link } from '@/lib/router';
 import { SplitTitle, PillLink } from '../HomeV2/Title';
 import { EASE, fadeUp, stagger, inView } from '../HomeV2/motion';
 import { models, hero, prepaid, selfServed, managed } from './content';
+import { optimizedImg } from '@/components/ui/Img';
 
 /**
  * Business models page, built from the same pieces as the other redesigned pages: hero
@@ -281,7 +282,7 @@ const Prepaid = ({ packageTypes, packagePlans, activePackage, onSelectPackage, o
                   animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.9, ease: EASE, delay: 0.1 } }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={current.package_image} alt="" />
+                  <img {...optimizedImg(current.package_image, 600, { remote: true })} alt="" />
                 </motion.div>
               )}
             </motion.article>
@@ -322,12 +323,12 @@ const Prepaid = ({ packageTypes, packagePlans, activePackage, onSelectPackage, o
                   <span className="bm2-case__media">
                     {c.images?.[0]?.img && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={c.images[0].img} alt="" loading="lazy" />
+                      <img {...optimizedImg(c.images[0].img, 640, { cover: 400 })} alt="" loading="lazy" />
                     )}
                     {c.logoImg && (
                       <span className="csv-card__logo">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={c.logoImg} alt={c.title} loading="lazy" />
+                        <img {...optimizedImg(c.logoImg, 60)} alt={c.title} loading="lazy" />
                       </span>
                     )}
                   </span>

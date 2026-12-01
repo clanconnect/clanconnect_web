@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { platform } from './content';
 import { SplitTitle, PillLink } from './Title';
 import { EASE, fadeUp, stagger, inView, MOTION_OK, useIsomorphicLayoutEffect } from './motion';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -208,7 +209,7 @@ const Platform = ({ only }) => {
                       >
                         <div ref={onShotMount} className="hv2-plat__shot">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={step.image} alt={step.imageAlt} loading="lazy" />
+                          <img {...optimizedImg(step.image, 420)} alt={step.imageAlt} loading="lazy" />
                         </div>
                       </motion.div>
                     </div>

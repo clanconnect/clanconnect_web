@@ -8,15 +8,26 @@ import { SplitTitle, PillLink } from '../HomeV2/Title';
 import { CountUp } from '../HomeV2/Sections';
 import { EASE, fadeUp, stagger, inView, MOTION_OK, pauseOffscreen, useIsomorphicLayoutEffect } from '../HomeV2/motion';
 import { cases, totals, categories, featured, wallColumns, hero } from './content';
+import { optimizedImg } from '@/components/ui/Img';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** Image that moves on to the next photo if a file is missing (a few listed photos aren't in the repo). */
-const Photo = ({ photos, i = 0, className, alt = '' }) => {
+/** `px` / `cover`: widest it is shown and its box height (object-fit: cover), for the image optimizer. */
+const Photo = ({ photos, i = 0, className, alt = '', px = 440, cover = 640 }) => {
   const [n, setN] = useState(i);
   if (n >= photos.length) return null;
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className={className} src={photos[n]} alt={alt} loading="lazy" draggable="false" onError={() => setN(n + 1)} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={className}
+      {...optimizedImg(photos[n], px, { cover })}
+      alt={alt}
+      loading="lazy"
+      draggable="false"
+      onError={() => setN(n + 1)}
+    />
+  );
 };
 
 /**
@@ -69,7 +80,7 @@ const Hero = () => {
               <div className="csv-wall__col">
                 {[...col, ...col].map((p, j) => (
                   <div key={j} className="csv-wall__tile">
-                    <Photo photos={[p.src]} />
+                    <Photo photos={[p.src]} px={200} cover={250} />
                   </div>
                 ))}
               </div>
@@ -151,7 +162,7 @@ const Featured = () => {
                   hover: { rotate: side * 13, x: `${side * 58}%`, y: Math.abs(side) * 24 - 8, transition: { duration: 0.6, ease: EASE } },
                 }}
               >
-                <Photo photos={c.photos} i={i} />
+                <Photo photos={c.photos} i={i} px={260} cover={340} />
               </motion.div>
             );
           })}
@@ -206,7 +217,7 @@ const Card = ({ c }) => {
         {c.logo && (
           <span className="csv-card__logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.logo.src} srcSet={c.logo.srcSet ? `${c.logo.src} 1x, ${c.logo.srcSet}` : undefined} alt="" loading="lazy" />
+            <img {...optimizedImg(c.logo.src, 140, { srcSet: c.logo.srcSet })} alt="" loading="lazy" />
           </span>
         )}
         {c.views && <span className="csv-card__views">{c.views} views</span>}
