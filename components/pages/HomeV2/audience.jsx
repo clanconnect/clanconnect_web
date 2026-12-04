@@ -47,8 +47,16 @@ export const AudienceSwitch = () => {
   const { audience, setAudience } = useAudience();
   // Button style C: Pricing + Request a demo share this sticky row (right-hand side).
   const withActions = useCtaVariant().variant === 'c';
+  // Once the page has scrolled, phones shrink the switch to a small pill (CSS: .is-stuck).
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const on = () => setStuck(window.scrollY > 120);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   return (
-    <div className={`hv2-aud${withActions ? ' hv2-aud--actions' : ''}`}>
+    <div className={`hv2-aud${withActions ? ' hv2-aud--actions' : ''}${stuck ? ' is-stuck' : ''}`}>
       <div className="hv2-switch hv2-aud__switch" role="radiogroup" aria-label="Show the home page for">
         {AUDIENCES.map((a) => {
           const on = a.key === audience;

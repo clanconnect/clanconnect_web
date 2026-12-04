@@ -152,6 +152,11 @@ export const Header = () => {
               </div>
             )}
 
+            {/* Phones and tablets: Sign Up stays in the bar (Login is in the menu). */}
+            <Link className="cc-header__cta cc-header__signup" to={SIGNUP_URL} target="_blank">
+              Sign Up
+            </Link>
+
             <button
               type="button"
               className="cc-header__toggle"

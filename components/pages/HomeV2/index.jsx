@@ -79,7 +79,7 @@ const AudienceSections = () => {
  * loops, scroll parallax and timers. Loops pause off-screen, and everything is
  * disabled under prefers-reduced-motion.
  */
-const HomeV2 = ({ className = '', HeroVisual }) => {
+const HomeV2 = ({ className = '', HeroVisual, CreatorHeroVisual }) => {
   useEffect(() => {
     document.body.classList.add('page-home-v2');
     return () => document.body.classList.remove('page-home-v2');
@@ -91,7 +91,7 @@ const HomeV2 = ({ className = '', HeroVisual }) => {
       <main className={`hv2 ${className}`}>
         {/* Sticky for the whole page, so it sits outside the hero. */}
         <AudienceSwitch />
-        <Hero Visual={HeroVisual} />
+        <Hero Visual={HeroVisual} CreatorVisual={CreatorHeroVisual} />
         <TrustedBy />
         <AudienceSections />
       </main>

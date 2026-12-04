@@ -5,26 +5,9 @@ import { useSiteLoaded } from '@/components/SiteLoader';
 import { EASE } from '../motion';
 import StatsCard from './StatsCard';
 import { useAudience } from '../audience';
+import { NOTES } from './live';
 
-// The platform's own workflow steps, no made-up numbers, alternating between two corners.
-// Brands: the same notes as the page loader (components/loader/Scenes.jsx).
-// Creators: the creator's side of a campaign, from the creator hero copy (invites, briefs,
-// approvals, getting paid).
-const NOTES = {
-  brands: [
-    { icon: 'bi-person-plus-fill', text: 'New collab request', color: '#8b5cf6', spot: 'tl' },
-    { icon: 'bi-check-circle-fill', text: 'Content approved', color: '#22b573', spot: 'br' },
-    { icon: 'bi-broadcast', text: 'Campaign is live', color: '#ff4f6d', spot: 'tl' },
-    { icon: 'bi-wallet-fill', text: 'Payment received', color: '#f5a623', spot: 'br' },
-  ],
-  creators: [
-    { icon: 'bi-envelope-heart-fill', text: 'Brand invite received', color: '#8b5cf6', spot: 'tl' },
-    { icon: 'bi-file-earmark-text-fill', text: 'New brief ready', color: '#1592e0', spot: 'br' },
-    { icon: 'bi-send-check-fill', text: 'Content approved', color: '#22b573', spot: 'tl' },
-    { icon: 'bi-cash-coin', text: 'Payment credited', color: '#f5a623', spot: 'br' },
-  ],
-};
-
+// Workflow notes, alternating between two corners (shared with the other loader-style heroes).
 const STEP_MS = 2800;
 
 // Rising reactions beside the orbit, like the loader's live-stream hearts: hearts mixed with
