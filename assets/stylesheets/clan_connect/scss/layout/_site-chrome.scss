@@ -173,6 +173,20 @@ $cc-muted: #4a5674;
     &__nav, &__actions { display: none; }
     &__toggle { display: block; }
     &__bar { padding-left: 16px; }
+
+    // Menu open: the bar sits on the dark menu, so drop the glass and use a white logo
+    // and a white close button.
+    &.is-open &__bar {
+      background: transparent;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    &.is-open &__logo img { filter: brightness(0) invert(1); }
+    &.is-open &__toggle {
+      background: #fff;
+      span { background: $cc-ink; }
+    }
   }
 }
 @media (min-width: 992px) {
@@ -182,10 +196,10 @@ $cc-muted: #4a5674;
 // ---------- Footer ----------
 // Same side gutter as the redesigned pages (.hv2 .container in pages/_home-v2.scss), so
 // the footer doesn't touch the screen edge on ~1200-1330px laptops.
-@media (min-width: 992px) {
+@media (min-width: 768px) {
   .cc-footer .container { max-width: 1320px; padding-inline: clamp(24px, 3vw, 40px); }
 }
-@media (min-width: 992px) and (max-width: 1349px) {
+@media (min-width: 768px) and (max-width: 1349px) {
   html[data-cta='h'] .cc-footer .container { padding-right: 54px; }
 }
 .cc-footer {
@@ -1091,23 +1105,31 @@ html[data-cta='g'] .nvx-switch.nvx-switch--cta { bottom: 88px; }
 }
 
 // ---------- H: vertical side tabs (right edge, sideways text) ----------
+// Built for iPhone Safari too: centred with transform (older iOS has no `translate`
+// property), sideways text on a plain block (vertical writing-mode on a flex box is
+// unreliable in WebKit), and a CSS slide-in that needs no JavaScript.
 .cc-side {
   position: fixed;
   right: 0;
   top: 50%;
   z-index: 1020;
-  translate: 0 -50%;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 6px;
 
+  &__item {
+    animation: cc-side-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.4s + var(--i, 0) * 0.08s) both;
+  }
+
   &__tab {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: block;
     padding: 16px 11px;
+    -webkit-writing-mode: vertical-rl;
     writing-mode: vertical-rl;
     transform: rotate(180deg); // read bottom-to-top, like a "Feedback" tab
+    line-height: 1;
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -1116,7 +1138,8 @@ html[data-cta='g'] .nvx-switch.nvx-switch--cta { bottom: 88px; }
     box-shadow: -6px 10px 24px -14px rgba(13, 27, 62, 0.5);
     transition: padding 0.3s $cc-float-ease, background-color 0.25s, color 0.25s;
     border-radius: 0 14px 14px 0; // flipped by the rotation
-    i { transform: rotate(90deg); font-size: 15px; }
+    i { display: inline-block; margin-bottom: 10px; transform: rotate(90deg); font-size: 15px; vertical-align: middle; }
+    span { display: inline-block; vertical-align: middle; }
     &:hover, &:focus-visible { padding-bottom: 20px; }
 
     &--light {
@@ -1135,8 +1158,15 @@ html[data-cta='g'] .nvx-switch.nvx-switch--cta { bottom: 88px; }
     }
   }
 }
+@keyframes cc-side-in {
+  from { transform: translateX(110%); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-side__item { animation: none; }
+}
 @media (max-width: 575px) {
-  .cc-side__tab { padding: 12px 8px; font-size: 12px; }
+  .cc-side__tab { padding: 12px 8px; font-size: 12px; i { margin-bottom: 8px; } }
 }
 
 // ---------- I: promo card (bottom right) ----------

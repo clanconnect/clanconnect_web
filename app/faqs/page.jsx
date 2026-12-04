@@ -2,7 +2,7 @@ import FaqV2 from '@/components/pages/FaqV2';
 import { outfit } from '../fonts';
 
 const DESCRIPTION =
-  'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
+  'Clan Connect - Connecting Brands. Empowering Creators. Collaborate with 100K+ social media influencers.';
 
 export const metadata = {
   title: 'ClanConnect - Faqs',

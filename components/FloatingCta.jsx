@@ -208,21 +208,23 @@ const FloatingCta = () => {
       )}
 
       {variant === 'h' && (
+        // CSS slide-in (not Framer), so the tabs show even if the script animation never runs
+        // (seen on iPhone Safari).
         <nav className="cc-side" aria-label="Quick actions">
           {!onPricing && (
-            <motion.div {...slide(0)}>
+            <div className="cc-side__item" style={{ '--i': 0 }}>
               <Link className="cc-side__tab cc-side__tab--light" to="/pricing">
                 <i className="bi bi-tags" aria-hidden="true" />
                 <span>Pricing</span>
               </Link>
-            </motion.div>
+            </div>
           )}
-          <motion.div {...slide(1)}>
+          <div className="cc-side__item" style={{ '--i': 1 }}>
             <Link className="cc-side__tab cc-side__tab--dark request_demo_btn" to={DEMO_URL}>
               <i className="bi bi-calendar2-check" aria-hidden="true" />
               <span>Request a demo</span>
             </Link>
-          </motion.div>
+          </div>
         </nav>
       )}
 

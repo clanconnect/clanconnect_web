@@ -14,9 +14,10 @@ import LogoGlobe from './LogoGlobe';
 import Hexagon from './Hexagon';
 import SunriseArc from './SunriseArc';
 import WorkflowNotes from './WorkflowNotes';
+import CornerToasts from './CornerToasts';
 
 // Hero design previews, at /home_preview/a-m (noindex): the full home page with a
-// different hero visual. Live: I (Stats card), the default `Visual` in Hero.jsx. The rest are
+// different hero visual. Live: N (Corner toasts), the default `Visual` in Hero.jsx. The rest are
 // kept as a backup: to switch, import the variant in Hero.jsx and make it the default `Visual`.
 export const VARIANTS = {
   a: { name: 'Orbit ring', Visual: OrbitRing },
@@ -32,6 +33,7 @@ export const VARIANTS = {
   k: { name: 'Hexagon', Visual: Hexagon },
   l: { name: 'Sunrise arc', Visual: SunriseArc },
   m: { name: 'Stats + updates', Visual: WorkflowNotes },
+  n: { name: 'Corner toasts', Visual: CornerToasts },
 };
 
 const HeroPreview = ({ variant, className = '' }) => (

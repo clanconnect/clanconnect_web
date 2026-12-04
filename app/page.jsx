@@ -2,7 +2,7 @@ import HomeV2 from '@/components/pages/HomeV2';
 import { outfit } from './fonts';
 
 const DESCRIPTION =
-  'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
+  'Clan Connect - Connecting Brands. Empowering Creators. Collaborate with 100K+ social media influencers.';
 
 export const metadata = {
   title: 'Influencer Marketing Platform for company & agency | ClanConnect',
@@ -20,7 +20,7 @@ export const metadata = {
         url: '/og/home.jpg',
         width: 1200,
         height: 630,
-        alt: 'ClanConnect - The Most Democratic Influencer Marketing Platform of the World',
+        alt: 'ClanConnect - Connecting Brands. Empowering Creators.',
       },
     ],
   },

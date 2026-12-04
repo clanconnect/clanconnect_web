@@ -1,20 +1,24 @@
 'use client';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { SplitTitle, PillLink } from './Title';
 import { useSiteLoaded } from '@/components/SiteLoader';
 import { APP_URL, DEMO_URL } from './content';
 import { fadeUp, stagger, EASE } from './motion';
-import StatsCard from './HeroVisuals/StatsCard';
+import CornerToasts from './HeroVisuals/CornerToasts';
 import { useAudience } from './audience';
 
-// Brand copy is the live homepage's. Creator copy follows the live "For Influencers &
-// Talent Partners" points: direct brand connections, briefs and invoices, full worth.
+// Brand copy: the new tagline plus the live homepage's lead (influencer count now 100K+).
+// Creator copy: a short headline whose last word cycles through what creators earn and run
+// on ClanConnect (brand deals, affiliate revenue, Zap automations, Zap storefront).
 const HERO_COPY = {
   brands: {
     eyebrow: "It's faster than you think!",
-    lines: [['The Most Democratic'], ['Influencer Marketing', 'bold']],
-    underline: 'Platform of the World.',
-    lead: ['Connect with 80,000+ Influencers', 'Go Live in less than 30 minutes!'],
+    lines: [['Connecting Brands.']],
+    underlineLead: 'Empowering',
+    underline: 'Creators.',
+    underlineWeight: 'bold',
+    lead: ['Connect with 100K+ Influencers', 'Go Live in less than 30 minutes!'],
     ctas: [
       { label: 'Request a demo', to: DEMO_URL },
       { label: 'Sign Up Now', to: APP_URL, external: true },
@@ -22,9 +26,10 @@ const HERO_COPY = {
   },
   creators: {
     eyebrow: 'Free to join',
-    lines: [['Work Directly'], ['With Top Brands.', 'bold']],
-    underline: 'Get Your Full Worth.',
-    lead: ['Apply to campaigns, manage briefs and invoices,', 'and get paid on one platform.'],
+    lines: [['Grow & Earn With']],
+    rotate: ['Brand Deals.', 'Affiliate Revenue.', 'DM Automation.', 'Your Storefront.'],
+    underlineWeight: 'bold',
+    lead: ['Campaigns, affiliate links, automation and a storefront,', 'all in one app.'],
     ctas: [
       { label: 'Join as a creator', to: APP_URL, external: true },
       { label: 'Get the app', to: '#get-the-app' },
@@ -32,8 +37,46 @@ const HERO_COPY = {
   },
 };
 
-/** `Visual` is the right-hand side: the brand orbit with a campaign stats card. */
-const Hero = ({ Visual = StatsCard }) => {
+const ROTATE_MS = 2400;
+
+/**
+ * One word at a time slides up into the headline's last line. Screen readers get the
+ * whole list once instead of a changing word.
+ */
+const RotatingWord = ({ words, play }) => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (!play) return undefined;
+    const t = setInterval(() => setI((n) => (n + 1) % words.length), ROTATE_MS);
+    return () => clearInterval(t);
+  }, [play, words]);
+
+  return (
+    <>
+      <span className="hv2-rotate" aria-hidden="true">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={words[i]}
+            className="hv2-rotate__word"
+            initial={{ y: '100%', opacity: 0 }}
+            animate={{ y: '0%', opacity: 1 }}
+            exit={{ y: '-100%', opacity: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+          >
+            {words[i]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <span className="visually-hidden">{words.join(' ')}</span>
+    </>
+  );
+};
+
+/**
+ * `Visual` is the right-hand side: the brand orbit with a campaign stats card, and the
+ * loader's workflow notifications popping up in the corners outside the orbit.
+ */
+const Hero = ({ Visual = CornerToasts }) => {
   // Hold the entrance until the site loader opens, so it plays in view, not behind it.
   const loaded = useSiteLoaded();
 
@@ -63,17 +106,21 @@ const Hero = ({ Visual = StatsCard }) => {
             lines={[
               ...copy.lines,
               [
-                <span key="underline" className="hv2-underline">
-                  {copy.underline}
-                  <svg viewBox="0 0 240 18" aria-hidden="true">
-                    <motion.path
-                      d="M4 13 C 70 3, 170 3, 236 11"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: loaded ? 1 : 0 }}
-                      transition={{ duration: 0.9, delay: 1, ease: EASE }}
-                    />
-                  </svg>
+                <span key="underline">
+                  {copy.underlineLead && `${copy.underlineLead} `}
+                  <span className="hv2-underline">
+                    {copy.rotate ? <RotatingWord words={copy.rotate} play={loaded} /> : copy.underline}
+                    <svg viewBox="0 0 240 18" aria-hidden="true">
+                      <motion.path
+                        d="M4 13 C 70 3, 170 3, 236 11"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: loaded ? 1 : 0 }}
+                        transition={{ duration: 0.9, delay: 1, ease: EASE }}
+                      />
+                    </svg>
+                  </span>
                 </span>,
+                copy.underlineWeight,
               ],
             ]}
           />

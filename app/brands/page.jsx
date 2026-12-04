@@ -1,7 +1,7 @@
 import BrandContainer from '@/components/pages/Brands/Container';
 
 const DESCRIPTION =
-  'Discover, engage and analyse the best influencers for your campaigns with ClanConnect - The Most Democratic Influencer Marketing Platform of the World.';
+  'Discover, engage and analyse the best influencers for your campaigns with ClanConnect - Connecting Brands. Empowering Creators.';
 
 export const metadata = {
   title: 'Influencer Marketing Platform for company & agency | ClanConnect - Brands',

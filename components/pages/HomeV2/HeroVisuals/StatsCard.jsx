@@ -75,7 +75,11 @@ const StatsCard = ({ children }) => {
               <div className="hv2-stats-card__hint">
                 <i className="bi bi-hand-index-thumb" aria-hidden="true" />
                 <span>
-                  <strong>Hover a brand</strong>
+                  {/* "Tap" on touch screens, "Hover" with a mouse (picked in CSS by hover support). */}
+                  <strong>
+                    <span className="hv2-stats-card__verb--hover">Hover</span>
+                    <span className="hv2-stats-card__verb--tap">Tap</span> a brand
+                  </strong>
                   to see its campaign results
                 </span>
               </div>

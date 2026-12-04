@@ -6,7 +6,7 @@ import { blogsData } from '@/data/data';
 const findBlogData = (blogId) => blogsData?.find((b) => Number(blogId) === b.id);
 
 const DESCRIPTION =
-  'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
+  'Clan Connect - Connecting Brands. Empowering Creators. Collaborate with 100K+ social media influencers.';
 
 // Pre-render one static page per blog. dynamicParams:false means any id that is
 // not in this list is a 404 rather than an on-demand render (required for export).

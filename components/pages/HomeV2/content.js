@@ -9,10 +9,10 @@ export const DEMO_URL = 'https://www.app.clanconnect.ai/request-a-demo';
 
 // Real ClanConnect creators only: every photo on the home page comes from a published
 // campaign (see the case studies). Never use AI-generated or stock people here.
-// Wording and figures from the live homepage (www.clanconnect.ai): "Connect with 80,000+
-// Influencers", "Go Live in less than 30 minutes!", "30+ insightful metrics".
+// Wording and figures from the live homepage (www.clanconnect.ai): "Go Live in less than
+// 30 minutes!", "30+ insightful metrics". Influencer count updated to 100K+ (Dec 2026).
 export const stats = [
-  { value: 80000, prefix: '', suffix: '+', label: 'Influencers', format: true },
+  { value: 100, prefix: '', suffix: 'K+', label: 'Influencers' },
   { value: 30, prefix: '', suffix: '+', label: 'Insightful metrics' },
   { value: 30, prefix: '< ', suffix: ' min', label: 'To go live' },
 ];

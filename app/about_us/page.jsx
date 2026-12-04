@@ -2,7 +2,7 @@ import AboutV2 from '@/components/pages/AboutV2';
 import { outfit } from '../fonts';
 
 const DESCRIPTION =
-  'ClanConnect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
+  'ClanConnect - Connecting Brands. Empowering Creators. Collaborate with 100K+ social media influencers.';
 
 export const metadata = {
   title: 'Influencer Marketing Platform for company & agency | ClanConnect - About Us',

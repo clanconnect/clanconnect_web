@@ -1,7 +1,7 @@
 import RequestaDemo from '@/components/RequestaDemo';
 
 const DESCRIPTION =
-  'Request a demo of ClanConnect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
+  'Request a demo of ClanConnect - Connecting Brands. Empowering Creators. Collaborate with 100K+ social media influencers.';
 
 export const metadata = {
   title: 'ClanConnect - Request a Demo',

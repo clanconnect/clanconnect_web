@@ -2,7 +2,7 @@ import OurBusinessModalBrands from '@/components/pages/OurBusinessModal/OurBusin
 import { outfit } from '../../fonts';
 
 const DESCRIPTION =
-  'Clan Connect - The Most Democratic Influencer Marketing Platform of the World. Collaborate with social media influencers.';
+  'Clan Connect - Connecting Brands. Empowering Creators. Collaborate with 100K+ social media influencers.';
 
 export function generateStaticParams() {
   return ['1', '2', '3', '4', '5'].map((param) => ({ param }));
