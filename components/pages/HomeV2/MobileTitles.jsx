@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useSiteLoaded } from '@/components/SiteLoader';
 import { optimizedImg } from '@/components/ui/Img';
@@ -158,8 +158,13 @@ export const Bubbles = ({ audience }) => {
  */
 const PAIR_MS = 3000;
 const BEAM_MS = 1600;
-const H = 330; // scene height, px
-const Y = { brands: 40, hub: 150, creators: H - 40 };
+// Scene geometry, px: phones, and `wide` for the hero's visual column on tablets and desktops.
+// y = the rails' and hub's centres; bOff / cOff = from a rail's centre to where its beam starts
+// (the tile's lower / the face's upper edge); bend = the beams' curve control offsets.
+const GEO = {
+  phone: { H: 330, brands: 40, hub: 150, creators: 290, bOff: 22, cOff: 26, bend: [40, 70], card: 50, logo: 80, face: 64, hubImg: 120 },
+  wide: { H: 540, brands: 74, hub: 270, creators: 466, bOff: 34, cOff: 40, bend: [70, 125], card: 84, logo: 120, face: 88, hubImg: 160 },
+};
 // Where a tile's centre may be (% of the scene width) when its pair is picked: clear of the
 // rails' faded edges, with room to keep sliding (brands go left, creators right) while the beam draws.
 const ZONE = { brands: [18, 90], creators: [10, 82] };
@@ -174,8 +179,8 @@ const centreX = (el, box) => {
   const r = el.getBoundingClientRect();
   return ((r.left + r.width / 2 - box.left) / box.width) * 100;
 };
-const brandBeam = (x) => `M ${x} ${Y.brands + 22} C ${x} ${Y.hub - 40}, 50 ${Y.hub - 70}, 50 ${Y.hub}`;
-const creatorBeam = (x) => `M ${x} ${Y.creators - 26} C ${x} ${Y.hub + 40}, 50 ${Y.hub + 70}, 50 ${Y.hub}`;
+const brandBeam = (g, x) => `M ${x} ${g.brands + g.bOff} C ${x} ${g.hub - g.bend[0]}, 50 ${g.hub - g.bend[1]}, 50 ${g.hub}`;
+const creatorBeam = (g, x) => `M ${x} ${g.creators - g.cOff} C ${x} ${g.hub + g.bend[0]}, 50 ${g.hub + g.bend[1]}, 50 ${g.hub}`;
 
 /** The first copy of campaign `id`'s tile in a rail whose centre is inside `zone`. */
 const tileInZone = (root, rail, id, box, [lo, hi]) => {
@@ -236,7 +241,41 @@ const useConnectPair = () => {
   return [ref, pair];
 };
 
-export const ConnectScene = () => {
+/**
+ * `wide`: the bigger version that stands in for the orbit in the hero's visual column on
+ * tablets and desktops (the phone one sits in the copy). It is laid out on a 540px square and
+ * scaled to the column, so it keeps its proportions at every size. Only the one on screen runs.
+ */
+export const ConnectScene = ({ wide = false }) => {
+  if (!wide) return <Connect g={GEO.phone} />;
+  return <FitSquare size={GEO.wide.H}><Connect g={GEO.wide} wide /></FitSquare>;
+};
+
+/** Scales its `size` px square child to fill its own (square) box. */
+const FitSquare = ({ size, children }) => {
+  const ref = useRef(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / size || 1));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [size]);
+  return (
+    <div ref={ref} className="hv2-mt-fit">
+      <div className="hv2-mt-fit__stage" style={{ width: size, transform: `scale(${scale})` }}>
+        {children}
+      </div>
+    </div>
+  );
+};
+
+const Connect = ({ g, wide = false }) => {
+  const Y = g;
+  const H = g.H;
+  // its own gradient id: both scenes are in the page, one of them hidden
+  const gid = `hv2-mt-beam-${useId().replace(/[^a-z0-9]/gi, '')}`;
   const [ref, pair] = useConnectPair();
   const on = pair != null;
   const beams = on && pair.b != null;
@@ -254,16 +293,16 @@ export const ConnectScene = () => {
     const tick = (t) => {
       if (!root) return;
       const box = root.getBoundingClientRect();
-      bPath.current?.setAttribute('d', brandBeam(centreX(pair.b.el, box)));
-      cPath.current?.setAttribute('d', creatorBeam(centreX(pair.c.el, box)));
+      bPath.current?.setAttribute('d', brandBeam(g, centreX(pair.b.el, box)));
+      cPath.current?.setAttribute('d', creatorBeam(g, centreX(pair.c.el, box)));
       if (t < end) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [pair, ref]);
+  }, [pair, ref, g]);
 
   return (
-    <div ref={ref} className="hv2-mt-connect" style={{ height: H }} aria-hidden="true">
+    <div ref={ref} className={`hv2-mt-connect${wide ? ' hv2-mt-connect--wide' : ''}`} style={{ height: H }} aria-hidden="true">
       <div className="hv2-mt-connect__glow" />
 
       {/* the two rails, reusing B's pieces */}
@@ -274,7 +313,7 @@ export const ConnectScene = () => {
               HUB_ITEMS.map((it) => (
                 <span key={`${c}${it.id}`} className="hv2-mt-rail__logo" data-id={it.id}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img {...optimizedImg(it.logo, 80, { srcSet: it.logoSrcSet })} alt="" />
+                  <img {...optimizedImg(it.logo, g.logo, { srcSet: it.logoSrcSet })} alt="" />
                 </span>
               ))
             )}
@@ -287,7 +326,7 @@ export const ConnectScene = () => {
             {[0, 1].map((c) =>
               CONNECT_FACES.map((f) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={`${c}${f.src}`} {...optimizedImg(f.src, 64)} alt="" className="hv2-mt-rail__face" data-id={f.id} />
+                <img key={`${c}${f.src}`} {...optimizedImg(f.src, g.face)} alt="" className="hv2-mt-rail__face" data-id={f.id} />
               ))
             )}
           </div>
@@ -297,7 +336,7 @@ export const ConnectScene = () => {
       {/* beams from this pair's tiles into the hub */}
       <svg className="hv2-mt-connect__beams" viewBox={`0 0 100 ${H}`} preserveAspectRatio="none">
         <defs>
-          <linearGradient id="hv2-mt-beam" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#22a8e1" />
             <stop offset="0.5" stopColor="#8b6fc4" />
             <stop offset="1" stopColor="#ec008c" />
@@ -307,14 +346,16 @@ export const ConnectScene = () => {
           <g key={k}>
             <motion.path
               ref={bPath}
-              d={brandBeam(pair.b.x)}
+              d={brandBeam(g, pair.b.x)}
+              style={{ stroke: `url(#${gid})` }}
               initial={{ pathLength: 0, opacity: 1 }}
               animate={{ pathLength: 1, opacity: [1, 1, 0] }}
               transition={{ duration: BEAM_MS / 1000, times: [0, 0.6, 1], ease: 'easeOut' }}
             />
             <motion.path
               ref={cPath}
-              d={creatorBeam(pair.c.x)}
+              d={creatorBeam(g, pair.c.x)}
+              style={{ stroke: `url(#${gid})` }}
               initial={{ pathLength: 0, opacity: 1 }}
               animate={{ pathLength: 1, opacity: [1, 1, 0] }}
               transition={{ duration: BEAM_MS / 1000, times: [0, 0.6, 1], ease: 'easeOut' }}
@@ -334,7 +375,7 @@ export const ConnectScene = () => {
             transition={{ duration: 1, ease: [0.6, 0, 0.3, 1], opacity: { times: [0, 0.1, 0.8, 1], duration: 1 } }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...optimizedImg(item.logo, 80, { srcSet: item.logoSrcSet })} alt="" />
+            <img {...optimizedImg(item.logo, g.logo, { srcSet: item.logoSrcSet })} alt="" />
           </motion.span>
           <motion.span
             key={`c${k}`}
@@ -344,7 +385,7 @@ export const ConnectScene = () => {
             transition={{ duration: 1, ease: [0.6, 0, 0.3, 1], opacity: { times: [0, 0.1, 0.8, 1], duration: 1 } }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...optimizedImg(item.image, 64)} alt="" className="hv2-mt-rail__face" />
+            <img {...optimizedImg(item.image, g.face)} alt="" className="hv2-mt-rail__face" />
           </motion.span>
         </>
       )}
@@ -354,7 +395,7 @@ export const ConnectScene = () => {
         <span className="hv2-mt-connect__halo" />
         {on && <span key={`p${k}`} className="hv2-mt-connect__ping" />}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...optimizedImg(heroOrbit.logo, 120)} alt="" />
+        <img {...optimizedImg(heroOrbit.logo, g.hubImg)} alt="" />
         {on && (
           <span key={`h${k}`} className="hv2-mt-connect__burst">
             {Array.from({ length: 8 }, (_, n) => (
@@ -365,7 +406,7 @@ export const ConnectScene = () => {
       </div>
 
       {/* the match */}
-      <div className="hv2-mt-connect__card" style={{ top: Y.hub + 50 }}>
+      <div className="hv2-mt-connect__card" style={{ top: Y.hub + g.card }}>
         <AnimatePresence mode="wait">
           {on && (
             <motion.div

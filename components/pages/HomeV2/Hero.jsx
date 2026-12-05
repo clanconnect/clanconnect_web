@@ -332,7 +332,10 @@ const PointsStrip = ({ points, style = 'a' }) => (
  * loader's workflow notifications popping up in the corners outside the orbit.
  * `CreatorVisual`, if set, replaces it on the creators view only (brands keep `Visual`).
  */
-const Hero = ({ Visual = CornerToasts, CreatorVisual }) => {
+const Hero = ({ Visual: VisualProp, CreatorVisual }) => {
+  const Visual = VisualProp || CornerToasts;
+  // /home_preview/* pages pass their own visual: those keep it on every screen size.
+  const previewing = !!(VisualProp || CreatorVisual);
   // Hold the entrance until the site loader opens, so it plays in view, not behind it.
   const loaded = useSiteLoaded();
 
@@ -450,7 +453,15 @@ const Hero = ({ Visual = CornerToasts, CreatorVisual }) => {
           animate={loaded ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
         >
-          {audience === 'creators' && CreatorVisual ? <CreatorVisual key="creators" /> : <Visual key="brands" />}
+          {/* Live: the connection scene (the phones' one, bigger) for both audiences; on phones
+              it shows in the copy instead, so this column is hidden there. ?mt=off: the orbit. */}
+          {mt === 'd' && !previewing ? (
+            <ConnectScene wide />
+          ) : audience === 'creators' && CreatorVisual ? (
+            <CreatorVisual key="creators" />
+          ) : (
+            <Visual key="brands" />
+          )}
         </motion.div>
       </div>
     </section>
