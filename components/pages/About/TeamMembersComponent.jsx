@@ -1,7 +1,7 @@
 'use client';
 import {useState, useRef} from 'react';
 
-import TeamMembersData from './TeamMembersData';
+import TeamMembersData, { TECH_TEAM_COUNT as GEEK_COUNT } from './TeamMembersData';
 import Row from 'react-bootstrap/Row';
 import Img from '@/components/ui/Img';
 
@@ -27,7 +27,7 @@ function TeamMembersComponent() {
     <section className='team-member-slider'>
       <h2 className='text-center'>Business Drivers</h2>
       <Row className='team-member-tab-sec'>
-        {TeamMembersData.slice(5).map((data) => (
+        {TeamMembersData.slice(GEEK_COUNT).map((data) => (
           <a
             href='javascript:void(0)'
             className='TeamMember-info'
@@ -53,7 +53,7 @@ function TeamMembersComponent() {
       </Row>
       <h2 className='text-center'>Our Geeks</h2>
       <Row className='team-member-tab-sec'>
-        {TeamMembersData.slice(0, 5).map((data) => (
+        {TeamMembersData.slice(0, GEEK_COUNT).map((data) => (
           <a
             href='javascript:void(0)'
             onClick={() => HandleTeamMemberDetail(data.id)}

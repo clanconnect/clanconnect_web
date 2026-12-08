@@ -1,5 +1,5 @@
 import FoundersData from '../About/FoundersData';
-import TeamMembersData from '../About/TeamMembersData';
+import TeamMembersData, { TECH_TEAM_COUNT } from '../About/TeamMembersData';
 import { DEMO_URL } from '../HomeV2/content';
 
 // About page copy. Everything here restates existing ClanConnect copy (the old About
@@ -15,7 +15,7 @@ export const founders = FoundersData.map((f) => ({
   src: f.founderImg,
 }));
 
-// The old page showed the first five as one block and "Business Drivers" from the sixth on.
+// TeamMembersData lists the tech team first (TECH_TEAM_COUNT people), then Business Drivers.
 const team = TeamMembersData.map((m) => ({
   key: m.id,
   name: m.teamMemberName,
@@ -23,8 +23,8 @@ const team = TeamMembersData.map((m) => ({
   src: m.teamMemberImg,
 }));
 export const teamGroups = [
-  { key: 'business', label: 'Business Drivers', members: team.slice(5) },
-  { key: 'product', label: 'Product & Tech', members: team.slice(0, 5) },
+  { key: 'business', label: 'Business Drivers', members: team.slice(TECH_TEAM_COUNT) },
+  { key: 'product', label: 'Product & Tech', members: team.slice(0, TECH_TEAM_COUNT) },
 ];
 
 // Hero orbit: the whole Clan, founders on the inner ring.
