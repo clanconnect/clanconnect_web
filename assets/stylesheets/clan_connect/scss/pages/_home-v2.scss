@@ -3692,7 +3692,9 @@ $zap-grad: linear-gradient(135deg, $zap-pink 0%, $zap-purple 45%, $zap-blue 100%
 }
 .hv2-mm__match-faces {
   display: flex;
+  flex: none; // a long brand name must not squeeze the two circles into ovals
   > img, > span {
+    flex: none;
     width: 34px;
     height: 34px;
     border-radius: 50%;

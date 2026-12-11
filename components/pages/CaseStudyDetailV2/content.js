@@ -10,7 +10,7 @@ const isPhoto = (src) => src && !/logo/i.test(src);
 // "4.9 M+" -> { prefix, value: 4.9, decimals: 1, suffix: ' M+' }, so it can count up.
 const parseStat = (raw, name) => {
   const m = String(raw).match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);
-  if (!m) return { text: String(raw) };
+  if (!m || name === 'Duration') return { text: String(raw) }; // "45 Days" reads better than a count-up
   const num = m[2].replace(/,/g, '');
   return {
     prefix: name === 'CPV' ? '₹' : m[1],
@@ -21,7 +21,7 @@ const parseStat = (raw, name) => {
 };
 
 const STAT_LABELS = { CPV: 'Cost per view', Influencer: 'Influencers' };
-const STAT_ORDER = ['Views', 'Engagement Rate', 'Engagement', 'Likes', 'CPV', 'Influencers', 'Influencer'];
+const STAT_ORDER = ['Views', 'Engagement Rate', 'Engagement', 'Likes', 'CPV', 'Influencers', 'Influencer', 'Duration'];
 const STAT_ICONS = {
   Views: 'bi-eye',
   'Engagement Rate': 'bi-heart',
@@ -30,6 +30,7 @@ const STAT_ICONS = {
   CPV: 'bi-currency-rupee',
   Influencers: 'bi-people',
   Influencer: 'bi-person',
+  Duration: 'bi-calendar-event',
 };
 
 const STORY_ICONS = { Objective: 'bi-bullseye', Strategy: 'bi-compass', Deliverables: 'bi-camera-reels', Impact: 'bi-graph-up-arrow' };
@@ -42,7 +43,7 @@ export const shapeCaseStudy = (d) => {
   return {
     id: d.id,
     headline: d.brandName,
-    brand: list ? brandName(list.title) : d.brandName,
+    brand: list ? list.brand || brandName(list.title) : d.brandName,
     category: list?.category || '',
     hashtag: d.brandHashtag || '',
     logo: d.logoImg

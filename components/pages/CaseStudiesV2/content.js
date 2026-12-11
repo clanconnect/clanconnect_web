@@ -15,7 +15,7 @@ export const cases = caseStudyData.caseStudyList
   .slice()
   .reverse()
   .map((c) => {
-    const brand = brandName(c.title);
+    const brand = c.brand || brandName(c.title);
     return {
       id: c.id,
       brand,

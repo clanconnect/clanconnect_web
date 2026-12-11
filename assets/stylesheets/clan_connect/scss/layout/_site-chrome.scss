@@ -1525,3 +1525,18 @@ html[data-cta='m'] .nvx-switch { bottom: 96px; }
     &__avatar { width: 46px; height: 46px; img { width: 28px; height: 28px; } }
   }
 }
+
+// style.css paints every .bi-instagram glyph with the Instagram gradient (transparent text
+// over a gradient). On a tile that already has that gradient the glyph vanishes, so these
+// tiles draw it in plain white instead. Add any new Instagram-gradient tile here.
+.cc-loader__bubble--icon .bi-instagram::before,
+.hv2-reach__sat--icon .bi-instagram::before,
+.hv2-spot__platforms .bi-instagram::before,
+.csd-post__platform--instagram .bi-instagram::before,
+// Tiles tinted by an "ig" tone class (hero sparks, Zap cards and orbs, toasts).
+.bi-instagram.is-ig::before,
+.bi-instagram[class*="--ig"]::before,
+[class*="--ig"] > .bi-instagram::before {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}

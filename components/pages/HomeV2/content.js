@@ -100,8 +100,8 @@ export const parseViews = (v = '') => {
 const caseStudyViews = caseStudyData.caseStudyList.reduce((sum, c) => sum + parseViews(c.views), 0);
 // Side panels for "Views Generated", from the same case-study figures as the total.
 export const fmtViews = (n) => (n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M+` : `${Math.round(n / 1e3)}K+`);
-// Newer case studies use a headline as their title; give those a short brand name.
-// Add a line here when a new headline-style case study is published.
+// Newer case studies use a headline as their title; give those a short brand name, either
+// with a `brand` field on the caseStudyList entry (preferred) or a line here.
 const BRAND_NAMES = {
   "Beauty in Every Language: Purplle's Regional Reach": 'Purplle',
   'Purple Protection: Sunscreen, Reinvented by Purplle': 'Purplle',
@@ -112,9 +112,13 @@ const BRAND_NAMES = {
 export const brandName = (t = '') =>
   BRAND_NAMES[t] || (t === t.toLowerCase() ? t.replace(/\b\w/g, (c) => c.toUpperCase()) : t);
 const viewedCampaigns = caseStudyData.caseStudyList
-  .map((c) => ({ brand: brandName(c.title), category: c.category, views: parseViews(c.views) }))
+  .map((c) => ({ brand: c.brand || brandName(c.title), category: c.category, views: parseViews(c.views) }))
   .filter((c) => c.views > 0);
-const mostViewed = [...viewedCampaigns].sort((a, b) => b.views - a.views).slice(0, 4);
+// One row per brand (its biggest campaign), so a brand with several case studies doesn't repeat.
+const mostViewed = [...viewedCampaigns]
+  .sort((a, b) => b.views - a.views)
+  .filter((c, i, all) => all.findIndex((o) => o.brand === c.brand) === i)
+  .slice(0, 4);
 const categoryTotals = Object.entries(
   viewedCampaigns.reduce((acc, c) => {
     if (c.category) acc[c.category] = (acc[c.category] || 0) + c.views;
@@ -147,14 +151,15 @@ export const reach = {
   },
   label: 'Views Generated',
   blurb: 'Across the campaigns in our published case studies.',
-  // Creators from real campaigns (case studies), so no faces repeat from the community marquee.
-  hero: { src: `${CS}/2025/code/code-aishwarya.jpg`, alt: 'Creator presenting a fragrance for a brand campaign' },
+  // Creators from real 2026 campaigns (case studies), so no faces repeat from the community marquee
+  // or the campaign cards above.
+  hero: { src: `${CS}/2026/mamaearth-sale-q2/mamaearth-sale-q2-2.jpg`, alt: 'Creator filming a Mamaearth campaign reel' },
   // x/y are the satellite centres as a % of the stage.
   satellites: [
-    { key: 'top', kind: 'face', src: `${CS}/2024/dermaco-debanjali.jpg`, x: '50%', y: '9%' },
-    { key: 'left', kind: 'face', src: `${CS}/2024/oriflame-sandhya.jpg`, x: '17%', y: '58%' },
-    { key: 'right', kind: 'face', src: `${CS}/2024/mamaearth-harshvardhan.jpg`, x: '83%', y: '52%' },
-    { key: 'bottom', kind: 'face', src: `${CS}/2024/royalgreen-mancave.jpg`, x: '50%', y: '93%' },
+    { key: 'top', kind: 'face', src: `${CS}/2026/boho-whisky/boho-whisky-2.jpg`, x: '50%', y: '9%' },
+    { key: 'left', kind: 'face', src: `${CS}/2026/brinton-everyday/brinton-everyday-2.jpg`, x: '17%', y: '58%' },
+    { key: 'right', kind: 'face', src: `${CS}/2026/lenskart-air/lenskart-air-1.jpg`, x: '83%', y: '52%' },
+    { key: 'bottom', kind: 'face', src: `${CS}/2026/buzzballz-rasmalai/buzzballz-rasmalai-1.jpg`, x: '50%', y: '93%' },
     { key: 'ig', kind: 'icon', icon: 'bi-instagram', label: 'Instagram', x: '30%', y: '12%' },
     { key: 'yt', kind: 'icon', icon: 'bi-youtube', label: 'YouTube', x: '30%', y: '89%' },
     { key: 'fb', kind: 'icon', icon: 'bi-facebook', label: 'Facebook', x: '78%', y: '33%' },
@@ -187,40 +192,46 @@ export const topCampaigns = {
   title: [['Clan'], ['Campaigns', 'bold']],
   text: '',
   items: [
-    pickCampaign(64, `${CS}/2024/paytm-anmol.jpg`),
-    pickCampaign(62, `${CS}/2024/case-study-detail/crompton/mahi.jpg`),
-    pickCampaign(53, `${CS}/2023/case-study-detail/skinn/img1.jpg`),
-    pickCampaign(50, `${CS}/2023/case-study-detail/mg/mg-astor.jpg`),
+    // 2026 campaigns, one per brand, with photos large enough to stay sharp on these cards.
+    pickCampaign(101, `${CS}/2026/mamaearth-sale-q1/mamaearth-sale-q1-2.jpg`),
+    pickCampaign(85, `${CS}/2026/diataal-everyday/diataal-everyday-1.jpg`),
+    pickCampaign(84, `${CS}/2026/chocovits-veg/chocovits-veg-2.jpg`),
+    pickCampaign(99, `${CS}/2026/crompton-pumps/crompton-pumps-1.jpg`),
   ].filter(Boolean),
 };
 
 // Hero orbit: brand logos circling the ClanConnect logo. Hovering (or tapping) a logo swaps
 // the centre for a still from that brand's case study. Logo, views and link come from the
 // live case-study data; the photo is chosen here and differs from the other home sections.
-const orbitCampaign = (id, image, label) => {
+// `logoFrom`: take the logo from another case study of the same brand (the logos in the rail
+// are sized to match each other, so a newer campaign keeps the brand's existing hero logo).
+const orbitCampaign = (id, image, { label, logoFrom } = {}) => {
   const cs = pickCampaign(id, image);
-  const raw = caseStudyData.caseStudyList.find((c) => c.id === id);
-  return cs && raw?.logoImg && {
+  const find = (n) => caseStudyData.caseStudyList.find((c) => c.id === n);
+  const raw = find(id);
+  const logo = find(logoFrom ?? id);
+  return cs && logo?.logoImg && {
     ...cs,
-    brand: label || brandName(cs.title),
+    brand: label || raw.brand || brandName(cs.title),
     category: raw.category,
     engagement: raw.engagementRate,
     creators: raw.influencersCount,
-    logo: raw.logoImg,
-    logoSrcSet: [raw.logoImg2x && `${raw.logoImg2x} 2x`, raw.logoImg3x && `${raw.logoImg3x} 3x`].filter(Boolean).join(', ') || undefined,
+    logo: logo.logoImg,
+    logoSrcSet: [logo.logoImg2x && `${logo.logoImg2x} 2x`, logo.logoImg3x && `${logo.logoImg3x} 3x`].filter(Boolean).join(', ') || undefined,
   };
 };
 export const heroOrbit = {
   logo: '/assets/images/clan-logo-lg.png',
   items: [
     orbitCampaign(64, `${CS}/2024/paytm-techplusgadgets.jpg`),
-    orbitCampaign(72, `${IMG}/hero-creator.webp`), // Lenskart
+    // A mix: well-known older campaigns plus the biggest 2026 ones.
+    orbitCampaign(82, `${CS}/2026/lenskart-hustlr-z/lenskart-hustlr-z-2.jpg`, { logoFrom: 72 }), // Lenskart Hustlr Z
     orbitCampaign(62, `${CS}/2024/crompton-nabeel.png`),
-    orbitCampaign(63, `${CS}/2024/mamaearth-onella.jpg`),
-    orbitCampaign(50, `${CS}/2023/case-study-detail/mg/mg-astor1.jpg`, 'MG Astor'),
+    orbitCampaign(101, `${CS}/2026/mamaearth-sale-q1/mamaearth-sale-q1-1.jpg`, { logoFrom: 63 }), // Mamaearth Sale
+    orbitCampaign(50, `${CS}/2023/case-study-detail/mg/mg-astor1.jpg`, { label: 'MG Astor' }),
     orbitCampaign(59, `${CS}/2024/oriflame-pragya.jpg`),
     orbitCampaign(55, `${CS}/2025/code/code-hitesh.jpg`),
-    orbitCampaign(53, `${CS}/2023/case-study-detail/skinn/img2.jpg`),
+    orbitCampaign(90, `${CS}/2026/godrej-locks-festive/godrej-locks-festive-2.jpg`), // Godrej Locks
   ].filter(Boolean),
 };
 

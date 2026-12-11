@@ -85,29 +85,68 @@ const gqwebp = '/assets/images/brand-logos/logo-gq.webp';
 const audi = '/assets/images/brand-logos/logo-audi.png';
 const audiwebp = '/assets/images/brand-logos/logo-audi.webp';
 
-const toyota = '/assets/images/brand-logos/logo-toyota.png';
-const toyotawebp = '/assets/images/brand-logos/logo-toyota.webp';
+const toyota = '/assets/images/brand-logos/logo-toyota-v2.png';
+const toyotawebp = '/assets/images/brand-logos/logo-toyota-v2.webp';
 
-const bluesemi = '/assets/images/brand-logos/logo-bluesemi.png';
-const bluesemiwebp = '/assets/images/brand-logos/logo-bluesemi.webp';
+const bluesemi = '/assets/images/brand-logos/logo-bluesemi-v2.png';
+const bluesemiwebp = '/assets/images/brand-logos/logo-bluesemi-v2.webp';
 
-const cultfit = '/assets/images/brand-logos/logo-cult-fit.jpeg';
-const cultfitwebp = '/assets/images/brand-logos/logo-cult-fit.webp';
+const cultfit = '/assets/images/brand-logos/logo-cult-fit-v2.jpeg';
+const cultfitwebp = '/assets/images/brand-logos/logo-cult-fit-v2.webp';
 
 const diataal = '/assets/images/brand-logos/logo-diataal.png';
 const diataalwebp = '/assets/images/brand-logos/logo-diataal.webp';
 
-const galact = '/assets/images/brand-logos/logo-galact.png';
-const galactwebp = '/assets/images/brand-logos/logo-galact.webp';
+const galact = '/assets/images/brand-logos/logo-galact-v2.png';
+const galactwebp = '/assets/images/brand-logos/logo-galact-v2.webp';
 
-const hit = '/assets/images/brand-logos/logo-hit.jpg';
-const hitwebp = '/assets/images/brand-logos/logo-hit.webp';
+const hit = '/assets/images/brand-logos/logo-hit-v2.jpg';
+const hitwebp = '/assets/images/brand-logos/logo-hit-v2.webp';
 
-const littles = '/assets/images/brand-logos/logo-littles.png';
-const littleswebp = '/assets/images/brand-logos/logo-littles.webp';
+const littles = '/assets/images/brand-logos/logo-littles-v2.png';
+const littleswebp = '/assets/images/brand-logos/logo-littles-v2.webp';
 
 const tecnomobile = '/assets/images/brand-logos/logo-tecno-mobile.jpg';
 const tecnomobilewebp = '/assets/images/brand-logos/logo-tecno-mobile.webp';
+
+const amazonLogo = '/assets/images/brand-logos/logo-amazon.png';
+const amazonLogoWebp = '/assets/images/brand-logos/logo-amazon.webp';
+
+const southernComfortLogo = '/assets/images/brand-logos/logo-southern-comfort.png';
+const southernComfortLogoWebp = '/assets/images/brand-logos/logo-southern-comfort.webp';
+
+const aqualogicaLogo = '/assets/images/brand-logos/logo-aqualogica.png';
+const aqualogicaLogoWebp = '/assets/images/brand-logos/logo-aqualogica.webp';
+
+const drShethsLogo = '/assets/images/brand-logos/logo-dr-sheths.png';
+const drShethsLogoWebp = '/assets/images/brand-logos/logo-dr-sheths.webp';
+
+const esthemaxLogo = '/assets/images/brand-logos/logo-esthemax.png';
+const esthemaxLogoWebp = '/assets/images/brand-logos/logo-esthemax.webp';
+
+const navratnaLogo = '/assets/images/brand-logos/logo-navratna.png';
+const navratnaLogoWebp = '/assets/images/brand-logos/logo-navratna.webp';
+
+const bbluntLogo = '/assets/images/brand-logos/logo-bblunt.png';
+const bbluntLogoWebp = '/assets/images/brand-logos/logo-bblunt.webp';
+
+const kiwiLogo = '/assets/images/brand-logos/logo-kiwi.png';
+const kiwiLogoWebp = '/assets/images/brand-logos/logo-kiwi.webp';
+
+const freshTerraLogo = '/assets/images/brand-logos/logo-fresh-terra.png';
+const freshTerraLogoWebp = '/assets/images/brand-logos/logo-fresh-terra.webp';
+
+const shreeCementLogo = '/assets/images/brand-logos/logo-shree-cement.png';
+const shreeCementLogoWebp = '/assets/images/brand-logos/logo-shree-cement.webp';
+
+const inalsaLogo = '/assets/images/brand-logos/logo-inalsa.png';
+const inalsaLogoWebp = '/assets/images/brand-logos/logo-inalsa.webp';
+
+const sloansLogo = '/assets/images/brand-logos/logo-sloans.png';
+const sloansLogoWebp = '/assets/images/brand-logos/logo-sloans.webp';
+
+const womancartLogo = '/assets/images/brand-logos/logo-womancart.png';
+const womancartLogoWebp = '/assets/images/brand-logos/logo-womancart.webp';
 
 const crown = '/assets/images/crown.png';
 const percent = '/assets/images/engagement.png';
@@ -4428,6 +4467,667 @@ export const caseStudyData = {
         },
       ],
     },
+    // 2026 case studies (from "ClanConnect Case Studies" deck). Listed newest-first, so the last entry shows first.
+    {
+      id: 81,
+      title: "Lenskart AIR: Light, Durable, Explained",
+      brand: "Lenskart",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/lenskart-2026.png",
+      url: "/",
+      category: "Lifestyle & Travel",
+      logoImg: "/assets/images/case-study-logo/lenskart-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/lenskart-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/lenskart-2026.png",
+      inflImg: "/assets/images/case-studies/2026/lenskart-air/lenskart-air-1.jpg",
+      views: "700K+",
+      influencersCount: "14",
+      engagementRate: "2.31%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/lenskart-air/lenskart-air-1.jpg",
+          url: "https://www.instagram.com/reel/DTsbudZCRXs/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/lenskart-air/lenskart-air-2.jpg",
+          url: "https://www.instagram.com/reel/DULHbk0CZwg/",
+        },
+      ],
+    },
+    {
+      id: 82,
+      title: "Lenskart Hustlr Z: Eyewear for Gen Z",
+      brand: "Lenskart",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/lenskart-2026.png",
+      url: "/",
+      category: "Lifestyle & Travel",
+      logoImg: "/assets/images/case-study-logo/lenskart-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/lenskart-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/lenskart-2026.png",
+      inflImg: "/assets/images/case-studies/2026/lenskart-hustlr-z/lenskart-hustlr-z-1.jpg",
+      views: "11.4M+",
+      influencersCount: "6",
+      engagementRate: "5.31%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/lenskart-hustlr-z/lenskart-hustlr-z-1.jpg",
+          url: "https://youtube.com/shorts/n1Oqpx6SkFg",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/lenskart-hustlr-z/lenskart-hustlr-z-2.jpg",
+          url: "https://youtube.com/shorts/C4ueO15IYrA",
+        },
+      ],
+    },
+    {
+      id: 83,
+      title: "Diataal: Beauty from Within",
+      brand: "Diataal",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/diataal-2026.png",
+      url: "/",
+      category: "Health & Wellness",
+      logoImg: "/assets/images/case-study-logo/diataal-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/diataal-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/diataal-2026.png",
+      inflImg: "/assets/images/case-studies/2026/diataal-beauty/diataal-beauty-1.jpg",
+      views: "14M+",
+      influencersCount: "20",
+      cpv: "0.04",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/diataal-beauty/diataal-beauty-1.jpg",
+          url: "https://www.instagram.com/reel/DYjirpAN7oG/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/diataal-beauty/diataal-beauty-2.jpg",
+          url: "https://www.instagram.com/reel/DaxtBRHIBRg/",
+        },
+      ],
+    },
+    {
+      id: 84,
+      title: "Chocovits Veg: The No-Compromise Switch",
+      brand: "Chocovits",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/diataal-2026.png",
+      url: "/",
+      category: "Health & Wellness",
+      logoImg: "/assets/images/case-study-logo/diataal-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/diataal-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/diataal-2026.png",
+      inflImg: "/assets/images/case-studies/2026/chocovits-veg/chocovits-veg-1.jpg",
+      views: "12M+",
+      influencersCount: "10",
+      cpv: "0.06",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/chocovits-veg/chocovits-veg-1.jpg",
+          url: "https://www.instagram.com/p/DWHB1zlDBDS/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/chocovits-veg/chocovits-veg-2.jpg",
+          url: "https://www.instagram.com/reel/DVyF4hgCVgS/",
+        },
+      ],
+    },
+    {
+      id: 85,
+      title: "Diataal: An Everyday Wellness Habit",
+      brand: "Diataal",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/diataal-2026.png",
+      url: "/",
+      category: "Health & Wellness",
+      logoImg: "/assets/images/case-study-logo/diataal-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/diataal-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/diataal-2026.png",
+      inflImg: "/assets/images/case-studies/2026/diataal-everyday/diataal-everyday-1.jpg",
+      views: "23M+",
+      influencersCount: "16",
+      cpv: "0.01",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/diataal-everyday/diataal-everyday-1.jpg",
+          url: "https://www.instagram.com/p/DULIWLDEwqD/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/diataal-everyday/diataal-everyday-2.jpg",
+          url: "https://www.instagram.com/p/DSzwk5MiH9W/",
+        },
+      ],
+    },
+    {
+      id: 86,
+      title: "Brinton: Skincare and Haircare, Woven into Everyday Life",
+      brand: "Brinton",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/brinton.png",
+      url: "/",
+      category: "Beauty & Personal Care",
+      logoImg: "/assets/images/case-study-logo/brinton.png",
+      logoImg2x: "/assets/images/case-study-logo/brinton.png",
+      logoImg3x: "/assets/images/case-study-logo/brinton.png",
+      inflImg: "/assets/images/case-studies/2026/brinton-everyday/brinton-everyday-1.jpg",
+      views: "1M+",
+      influencersCount: "20",
+      engagementRate: "2.78%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/brinton-everyday/brinton-everyday-1.jpg",
+          url: "https://www.instagram.com/reel/DVWDKNBip2j/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/brinton-everyday/brinton-everyday-2.jpg",
+          url: "https://www.instagram.com/reel/DVNYdLbiRqF/",
+        },
+      ],
+    },
+    {
+      id: 87,
+      title: "Brinton Sunscreen: Creators Meet Dermatologists",
+      brand: "Brinton",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/brinton.png",
+      url: "/",
+      category: "Beauty & Personal Care",
+      logoImg: "/assets/images/case-study-logo/brinton.png",
+      logoImg2x: "/assets/images/case-study-logo/brinton.png",
+      logoImg3x: "/assets/images/case-study-logo/brinton.png",
+      inflImg: "/assets/images/case-studies/2026/brinton-sunscreen/brinton-sunscreen-1.jpg",
+      views: "800K+",
+      influencersCount: "5",
+      engagementRate: "2.89%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/brinton-sunscreen/brinton-sunscreen-1.jpg",
+          url: "https://www.instagram.com/reel/DYpBMTfPzZU/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/brinton-sunscreen/brinton-sunscreen-2.jpg",
+          url: "https://www.instagram.com/reel/DYjSGB4vWod/",
+        },
+      ],
+    },
+    {
+      id: 88,
+      title: "Godrej Locks: Safety as an Everyday Act of Care",
+      brand: "Godrej Locks",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/godrej.png",
+      url: "/",
+      category: "Lifestyle & Travel",
+      logoImg: "/assets/images/case-study-logo/godrej.png",
+      logoImg2x: "/assets/images/case-study-logo/godrej.png",
+      logoImg3x: "/assets/images/case-study-logo/godrej.png",
+      inflImg: "/assets/images/case-studies/2026/godrej-locks-care/godrej-locks-care-1.jpg",
+      views: "2.1M+",
+      influencersCount: "13",
+      engagementRate: "23.46%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/godrej-locks-care/godrej-locks-care-1.jpg",
+          url: "https://www.instagram.com/reel/DUdLDeukRmu/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/godrej-locks-care/godrej-locks-care-2.jpg",
+          url: "https://www.instagram.com/reel/DVLmFbuCg4d/",
+        },
+      ],
+    },
+    {
+      id: 89,
+      title: "Godrej Locks: Smart Homes, Summer to Monsoon",
+      brand: "Godrej Locks",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/godrej.png",
+      url: "/",
+      category: "Lifestyle & Travel",
+      logoImg: "/assets/images/case-study-logo/godrej.png",
+      logoImg2x: "/assets/images/case-study-logo/godrej.png",
+      logoImg3x: "/assets/images/case-study-logo/godrej.png",
+      inflImg: "/assets/images/case-studies/2026/godrej-locks-smart-home/godrej-locks-smart-home-1.jpg",
+      views: "8M+",
+      influencersCount: "34",
+      engagementRate: "20.99%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/godrej-locks-smart-home/godrej-locks-smart-home-1.jpg",
+          url: "https://www.instagram.com/reel/DZuRfzFpoK6/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/godrej-locks-smart-home/godrej-locks-smart-home-2.jpg",
+          url: "https://www.instagram.com/reel/DW8Q5ltCo2R/",
+        },
+      ],
+    },
+    {
+      id: 90,
+      title: "Godrej Locks: A Festive Season of Trust",
+      brand: "Godrej Locks",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/godrej.png",
+      url: "/",
+      category: "Lifestyle & Travel",
+      logoImg: "/assets/images/case-study-logo/godrej.png",
+      logoImg2x: "/assets/images/case-study-logo/godrej.png",
+      logoImg3x: "/assets/images/case-study-logo/godrej.png",
+      inflImg: "/assets/images/case-studies/2026/godrej-locks-festive/godrej-locks-festive-1.jpg",
+      views: "25.2M+",
+      influencersCount: "17",
+      engagementRate: "25.75%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/godrej-locks-festive/godrej-locks-festive-1.jpg",
+          url: "https://www.instagram.com/reel/Dc1I2WktmD8/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/godrej-locks-festive/godrej-locks-festive-2.jpg",
+          url: "https://www.instagram.com/reel/DdQqD3LMG6u/",
+        },
+      ],
+    },
+    {
+      id: 91,
+      title: "Sennheiser HDB 630: Sound First",
+      brand: "Sennheiser",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/sennheiser-2026.png",
+      url: "/",
+      category: "Tech & Fin",
+      logoImg: "/assets/images/case-study-logo/sennheiser-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/sennheiser-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/sennheiser-2026.png",
+      inflImg: "/assets/images/case-studies/2026/sennheiser-hdb-630/sennheiser-hdb-630-1.jpg",
+      views: "150K+",
+      influencersCount: "10",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/sennheiser-hdb-630/sennheiser-hdb-630-1.jpg",
+          url: "https://www.youtube.com/watch?v=eCSqVCX0jvE&t=200s",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/sennheiser-hdb-630/sennheiser-hdb-630-2.jpg",
+          url: "https://www.youtube.com/watch?v=yXDTFkLWLI0",
+        },
+      ],
+    },
+    {
+      id: 92,
+      title: "Lenskart Contact Lenses: The Everyday Glow",
+      brand: "Lenskart",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/lenskart-2026.png",
+      url: "/",
+      category: "Lifestyle & Travel",
+      logoImg: "/assets/images/case-study-logo/lenskart-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/lenskart-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/lenskart-2026.png",
+      inflImg: "/assets/images/case-studies/2026/lenskart-lenses/lenskart-lenses-1.jpg",
+      views: "1.4M+",
+      influencersCount: "25",
+      engagementRate: "25%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/lenskart-lenses/lenskart-lenses-1.jpg",
+          url: "https://www.instagram.com/reel/DUAxgT-kXaM/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/lenskart-lenses/lenskart-lenses-2.jpg",
+          url: "https://www.instagram.com/reel/DT0EzpLiZoV/",
+        },
+      ],
+    },
+    {
+      id: 93,
+      title: "Royal Green: Live Up Success",
+      brand: "Royal Green",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/royal-green-2026.png",
+      url: "/",
+      category: "Alcobev",
+      logoImg: "/assets/images/case-study-logo/royal-green-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/royal-green-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/royal-green-2026.png",
+      inflImg: "/assets/images/case-studies/2026/royal-green/royal-green-1.jpg",
+      views: "1.2M+",
+      influencersCount: "6",
+      engagementRate: "31%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/royal-green/royal-green-1.jpg",
+          url: "https://www.instagram.com/reel/DSWn4loDa6R/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/royal-green/royal-green-2.jpg",
+          url: "https://www.instagram.com/reel/DSukSeVie7w/",
+        },
+      ],
+    },
+    {
+      id: 94,
+      title: "BOHO Whisky: Blend Out of the Crowd",
+      brand: "BOHO Whisky",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/boho-whisky.png",
+      url: "/",
+      category: "Alcobev",
+      logoImg: "/assets/images/case-study-logo/boho-whisky.png",
+      logoImg2x: "/assets/images/case-study-logo/boho-whisky.png",
+      logoImg3x: "/assets/images/case-study-logo/boho-whisky.png",
+      inflImg: "/assets/images/case-studies/2026/boho-whisky/boho-whisky-1.jpg",
+      views: "700K+",
+      influencersCount: "6",
+      engagementRate: "20%",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/boho-whisky/boho-whisky-1.jpg",
+          url: "https://www.instagram.com/reel/DSUxchAEmG_/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/boho-whisky/boho-whisky-2.jpg",
+          url: "https://www.instagram.com/p/DSSdIXmEYT9/",
+        },
+      ],
+    },
+    {
+      id: 95,
+      title: "Primetrace: Rewriting the Consumer AI Story",
+      brand: "Primetrace",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/primetrace.png",
+      url: "/",
+      category: "Tech & Fin",
+      logoImg: "/assets/images/case-study-logo/primetrace.png",
+      logoImg2x: "/assets/images/case-study-logo/primetrace.png",
+      logoImg3x: "/assets/images/case-study-logo/primetrace.png",
+      inflImg: "/assets/images/case-studies/2026/primetrace/primetrace-1.jpg",
+      influencersCount: "25",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/primetrace/primetrace-1.jpg",
+          url: "https://www.linkedin.com/posts/anupammittal007_bharat-doesnt-pay-is-a-lazy-expensive-activity-7443189207990169600-Hpih",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/primetrace/primetrace-2.jpg",
+          url: "https://www.linkedin.com/posts/radhikagupta2_550-cr-arr-with-200-cr-ebitda-in-consumer-share-7442491986835660800-I2D3",
+        },
+      ],
+    },
+    {
+      id: 96,
+      title: "BuzzBallz: Bring Your Own Ballz to Bengaluru",
+      brand: "BuzzBallz",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/buzzballz.png",
+      url: "/",
+      category: "Alcobev",
+      logoImg: "/assets/images/case-study-logo/buzzballz.png",
+      logoImg2x: "/assets/images/case-study-logo/buzzballz.png",
+      logoImg3x: "/assets/images/case-study-logo/buzzballz.png",
+      inflImg: "/assets/images/case-studies/2026/buzzballz-launch/buzzballz-launch-1.jpg",
+      views: "4.7M+",
+      influencersCount: "14",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/buzzballz-launch/buzzballz-launch-1.jpg",
+          url: "https://www.youtube.com/watch?v=EPvOlbsAvo8",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/buzzballz-launch/buzzballz-launch-2.jpg",
+          url: "https://www.instagram.com/reel/DTnUa6akqAf/",
+        },
+      ],
+    },
+    {
+      id: 97,
+      title: "Westin Residences Gurugram by Whiteland",
+      brand: "Whiteland",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/whiteland.jpg",
+      url: "/",
+      category: "Real Estate",
+      logoImg: "/assets/images/case-study-logo/whiteland.jpg",
+      logoImg2x: "/assets/images/case-study-logo/whiteland.jpg",
+      logoImg3x: "/assets/images/case-study-logo/whiteland.jpg",
+      inflImg: "/assets/images/case-studies/2026/whiteland-westin/whiteland-westin-1.jpg",
+      views: "100K+",
+      influencersCount: "2",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/whiteland-westin/whiteland-westin-1.jpg",
+          url: "https://www.instagram.com/reels/DVtEAuYAAlf/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/whiteland-westin/whiteland-westin-2.jpg",
+          url: "https://www.instagram.com/reels/DY93BiEtOkv/",
+        },
+      ],
+    },
+    {
+      id: 98,
+      title: "Vanesa: Premium Fragrance, Everyday Price",
+      brand: "Vanesa",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/vanesa.jpg",
+      url: "/",
+      category: "Beauty & Personal Care",
+      logoImg: "/assets/images/case-study-logo/vanesa.jpg",
+      logoImg2x: "/assets/images/case-study-logo/vanesa.jpg",
+      logoImg3x: "/assets/images/case-study-logo/vanesa.jpg",
+      inflImg: "/assets/images/case-studies/2026/vanesa/vanesa-1.jpg",
+      views: "1.2M+",
+      influencersCount: "6",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/vanesa/vanesa-1.jpg",
+          url: "https://www.instagram.com/reels/DZ4_mbFtzu0/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/vanesa/vanesa-2.jpg",
+          url: "https://www.instagram.com/reels/DZz_ShTMmhj/",
+        },
+      ],
+    },
+    {
+      id: 99,
+      title: "Crompton Smart Water Pumps: Unboxed by the Experts",
+      brand: "Crompton",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/crompton-2026.png",
+      url: "/",
+      category: "Consumer Durables",
+      logoImg: "/assets/images/case-study-logo/crompton-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/crompton-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/crompton-2026.png",
+      inflImg: "/assets/images/case-studies/2026/crompton-pumps/crompton-pumps-1.jpg",
+      views: "1.3M+",
+      influencersCount: "10",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/crompton-pumps/crompton-pumps-1.jpg",
+          url: "https://www.youtube.com/watch?v=DcOw33LMazY",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/crompton-pumps/crompton-pumps-2.jpg",
+          url: "https://youtu.be/F7qAhGtmxwg",
+        },
+      ],
+    },
+    {
+      id: 100,
+      title: "Mamaearth Sale: Celebrities and Creators, April to June",
+      brand: "Mamaearth",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/mamaearth-2026.png",
+      url: "/",
+      category: "Beauty & Personal Care",
+      logoImg: "/assets/images/case-study-logo/mamaearth-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/mamaearth-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/mamaearth-2026.png",
+      inflImg: "/assets/images/case-studies/2026/mamaearth-sale-q2/mamaearth-sale-q2-1.jpg",
+      views: "23.73M+",
+      influencersCount: "66",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/mamaearth-sale-q2/mamaearth-sale-q2-1.jpg",
+          url: "https://www.instagram.com/reel/DWtoMa5irGp/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/mamaearth-sale-q2/mamaearth-sale-q2-2.jpg",
+          url: "https://www.instagram.com/reel/DXg5u6JDITV/",
+        },
+      ],
+    },
+    {
+      id: 101,
+      title: "Mamaearth Sale: Regional Creators, January to March",
+      brand: "Mamaearth",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/mamaearth-2026.png",
+      url: "/",
+      category: "Beauty & Personal Care",
+      logoImg: "/assets/images/case-study-logo/mamaearth-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/mamaearth-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/mamaearth-2026.png",
+      inflImg: "/assets/images/case-studies/2026/mamaearth-sale-q1/mamaearth-sale-q1-1.jpg",
+      views: "25.38M+",
+      influencersCount: "67",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/mamaearth-sale-q1/mamaearth-sale-q1-1.jpg",
+          url: "https://www.instagram.com/reel/DVlSes7EZ0P/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/mamaearth-sale-q1/mamaearth-sale-q1-2.jpg",
+          url: "https://www.instagram.com/reel/DTVGTxTCXr_/",
+        },
+      ],
+    },
+    {
+      id: 102,
+      title: "Sennheiser Accentum: World Music Day Playlists",
+      brand: "Sennheiser",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/sennheiser-2026.png",
+      url: "/",
+      category: "Tech & Fin",
+      logoImg: "/assets/images/case-study-logo/sennheiser-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/sennheiser-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/sennheiser-2026.png",
+      inflImg: "/assets/images/case-studies/2026/sennheiser-accentum/sennheiser-accentum-1.jpg",
+      views: "390K+",
+      influencersCount: "16",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/sennheiser-accentum/sennheiser-accentum-1.jpg",
+          url: "https://www.instagram.com/pragatiimanchandaa",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/sennheiser-accentum/sennheiser-accentum-2.jpg",
+          url: "https://www.instagram.com/_.arynnnnnnn",
+        },
+      ],
+    },
+    {
+      id: 103,
+      title: "TARC: Luxury Living, Told by Creators",
+      brand: "TARC",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/tarc-2026.png",
+      url: "/",
+      category: "Real Estate",
+      logoImg: "/assets/images/case-study-logo/tarc-2026.png",
+      logoImg2x: "/assets/images/case-study-logo/tarc-2026.png",
+      logoImg3x: "/assets/images/case-study-logo/tarc-2026.png",
+      inflImg: "/assets/images/case-studies/2026/tarc/tarc-1.jpg",
+      views: "2.8M+",
+      influencersCount: "4",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/tarc/tarc-1.jpg",
+          url: "https://www.instagram.com/reel/DdTgCTOPJd1/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/tarc/tarc-2.jpg",
+          url: "https://www.instagram.com/reel/DecAmQcAhQn/",
+        },
+      ],
+    },
+    {
+      id: 104,
+      title: "BuzzBallz Rasmalai: The Festive Gifting Upgrade",
+      brand: "BuzzBallz",
+      hashTag: "",
+      img: "/assets/images/case-study-logo/buzzballz.png",
+      url: "/",
+      category: "Alcobev",
+      logoImg: "/assets/images/case-study-logo/buzzballz.png",
+      logoImg2x: "/assets/images/case-study-logo/buzzballz.png",
+      logoImg3x: "/assets/images/case-study-logo/buzzballz.png",
+      inflImg: "/assets/images/case-studies/2026/buzzballz-rasmalai/buzzballz-rasmalai-1.jpg",
+      views: "4M+",
+      influencersCount: "23",
+      images: [
+        {
+          id: "1",
+          img: "/assets/images/case-studies/2026/buzzballz-rasmalai/buzzballz-rasmalai-1.jpg",
+          url: "https://www.instagram.com/reel/DfZH-D6Cmm3/",
+        },
+        {
+          id: "2",
+          img: "/assets/images/case-studies/2026/buzzballz-rasmalai/buzzballz-rasmalai-2.jpg",
+          url: "https://www.instagram.com/reel/DfcY9ZRgiYb/",
+        },
+      ],
+    },
   ],
 };
 
@@ -8405,6 +9105,1733 @@ export const caseStudyDetailData = [
       },
     ],
   },
+  // 2026 case studies
+  {
+    id: "81",
+    brandName: "Lenskart AIR: Light, Durable, Explained",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/lenskart-2026.png",
+    logoImg: "/assets/images/case-study-logo/lenskart-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/lenskart-air/lenskart-air-1.jpg",
+        url: "https://www.instagram.com/reel/DTsbudZCRXs/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/lenskart-air/lenskart-air-2.jpg",
+        url: "https://www.instagram.com/reel/DULHbk0CZwg/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/lenskart-air/lenskart-air-1.jpg",
+        url: "https://www.instagram.com/reel/DTsbudZCRXs/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/lenskart-air/lenskart-air-2.jpg",
+        url: "https://www.instagram.com/reel/DULHbk0CZwg/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To promote Lenskart AIR and drive performance marketing results.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Performance-driven, benefit-led content for Lenskart AIR. Creators highlighted key features like ultra-lightweight comfort and durability in a clear, educational format to drive informed decisions and conversions.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Delivered over <strong>700K views</strong> with a <strong>2.31% engagement rate</strong>, reinforcing Lenskart's position as a trusted eyewear brand.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "14",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "700K+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "2.31%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "1 Month",
+      },
+    ],
+  },
+  {
+    id: "82",
+    brandName: "Lenskart Hustlr Z: Eyewear for Gen Z",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/lenskart-2026.png",
+    logoImg: "/assets/images/case-study-logo/lenskart-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/lenskart-hustlr-z/lenskart-hustlr-z-1.jpg",
+        url: "https://youtube.com/shorts/n1Oqpx6SkFg",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/lenskart-hustlr-z/lenskart-hustlr-z-2.jpg",
+        url: "https://youtube.com/shorts/C4ueO15IYrA",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/lenskart-hustlr-z/lenskart-hustlr-z-1.jpg",
+        url: "https://youtube.com/shorts/n1Oqpx6SkFg",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/lenskart-hustlr-z/lenskart-hustlr-z-2.jpg",
+        url: "https://youtube.com/shorts/C4ueO15IYrA",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To drive awareness and consideration for the launch of Lenskart Hustlr Z, a vibrant eyewear collection designed for Gen Z, through YouTube Shorts from creators with a strong Gen Z audience.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Partnered with mega lifestyle creators on YouTube Shorts to showcase Hustlr Z through trend-led, fashion-forward content. Creators naturally integrated the colourful eyewear into their everyday style, presenting the collection as a bold fashion accessory that complements Gen Z personalities.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Generated <strong>11.4M+ views</strong> with a <strong>5.31% engagement rate</strong> from <strong>6 mega creators</strong>, positioning Hustlr Z as a stylish, expressive eyewear collection for Gen Z.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "6",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "11.4M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "5.31%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "1 Month",
+      },
+    ],
+  },
+  {
+    id: "83",
+    brandName: "Diataal: Beauty from Within",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/diataal-2026.png",
+    logoImg: "/assets/images/case-study-logo/diataal-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/diataal-beauty/diataal-beauty-1.jpg",
+        url: "https://www.instagram.com/reel/DYjirpAN7oG/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/diataal-beauty/diataal-beauty-2.jpg",
+        url: "https://www.instagram.com/reel/DaxtBRHIBRg/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/diataal-beauty/diataal-beauty-1.jpg",
+        url: "https://www.instagram.com/reel/DYjirpAN7oG/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/diataal-beauty/diataal-beauty-2.jpg",
+        url: "https://www.instagram.com/reel/DaxtBRHIBRg/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To drive awareness for Diataal as a daily beauty and wellness supplement that supports energy, immunity and healthier hair, skin and nails through complete nutrition.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Focused on everyday beauty and wellness routines by partnering with lifestyle, beauty, fitness and wellness creators. Content addressed common concerns like hair fall, dull skin, low energy and busy lifestyles, positioning Diataal as the simple daily step that nourishes beauty from within.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Positioned the Diataal range as an easy-to-adopt daily wellness solution with <strong>14M+ views</strong> at a <strong>CPV of ₹0.04</strong>, growing awareness across beauty, fitness and wellness audiences while reinforcing the brand's science-backed benefits.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "20",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "14M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "CPV",
+        brandBoxCount: "0.04",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "84",
+    brandName: "Chocovits Veg: The No-Compromise Switch",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/diataal-2026.png",
+    logoImg: "/assets/images/case-study-logo/diataal-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/chocovits-veg/chocovits-veg-1.jpg",
+        url: "https://www.instagram.com/p/DWHB1zlDBDS/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/chocovits-veg/chocovits-veg-2.jpg",
+        url: "https://www.instagram.com/reel/DVyF4hgCVgS/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/chocovits-veg/chocovits-veg-1.jpg",
+        url: "https://www.instagram.com/p/DWHB1zlDBDS/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/chocovits-veg/chocovits-veg-2.jpg",
+        url: "https://www.instagram.com/reel/DVyF4hgCVgS/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To launch the veg variant of Chocovits alongside the existing non-veg range and position it as a no-compromise option for consumers who want both taste and conscious choices.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Focused on real consumption behaviour over ideal routines, tapping into cravings, impulse snacking and everyday indulgence. Meme, comedy, lifestyle and couple creators made the product feel fun, familiar and instantly relatable while subtly reinforcing the veg variant as an easy, inclusive switch.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Introduced the veg variant as a natural extension of the range with <strong>12M+ views</strong> at a <strong>CPV of ₹0.06</strong>, embedding it into high-frequency moments so audiences could adopt it without overthinking.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "10",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "12M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "CPV",
+        brandBoxCount: "0.06",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "2 Months",
+      },
+    ],
+  },
+  {
+    id: "85",
+    brandName: "Diataal: An Everyday Wellness Habit",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/diataal-2026.png",
+    logoImg: "/assets/images/case-study-logo/diataal-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/diataal-everyday/diataal-everyday-1.jpg",
+        url: "https://www.instagram.com/p/DULIWLDEwqD/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/diataal-everyday/diataal-everyday-2.jpg",
+        url: "https://www.instagram.com/p/DSzwk5MiH9W/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/diataal-everyday/diataal-everyday-1.jpg",
+        url: "https://www.instagram.com/p/DULIWLDEwqD/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/diataal-everyday/diataal-everyday-2.jpg",
+        url: "https://www.instagram.com/p/DSzwk5MiH9W/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To make Diataal part of everyday life rather than a need-based supplement, staying relevant through festive disruptions and New Year habit resets.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "A routine-led content approach in which creators naturally embedded Diataal into real, everyday moments instead of product-first narratives. Content focused on relatable triggers like low energy, busy schedules and getting back on track, with strong variety to avoid fatigue, positioning the product as a simple daily habit rather than a hard sell.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Delivered <strong>23M+ views</strong> at a <strong>CPV of ₹0.01</strong> while keeping content authentic and non-intrusive, strengthening Diataal's perception as an easy, everyday wellness companion.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "16",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "23M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "CPV",
+        brandBoxCount: "0.01",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "86",
+    brandName: "Brinton: Skincare and Haircare, Woven into Everyday Life",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/brinton.png",
+    logoImg: "/assets/images/case-study-logo/brinton.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/brinton-everyday/brinton-everyday-1.jpg",
+        url: "https://www.instagram.com/reel/DVWDKNBip2j/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/brinton-everyday/brinton-everyday-2.jpg",
+        url: "https://www.instagram.com/reel/DVNYdLbiRqF/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/brinton-everyday/brinton-everyday-1.jpg",
+        url: "https://www.instagram.com/reel/DVWDKNBip2j/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/brinton-everyday/brinton-everyday-2.jpg",
+        url: "https://www.instagram.com/reel/DVNYdLbiRqF/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To promote Brinton's products with an integrated approach in people's daily lives.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Built authentic visibility by collaborating with influencers who could organically weave skincare and haircare products into their real-life routines. The focus was on integrated, relatable content rather than overt promotion, making the brand a natural fit in the creators' everyday lives, driving genuine engagement and long-term audience trust.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Delivered over <strong>1M views</strong> with a <strong>2.78% engagement rate</strong>, reinforcing Brinton as a trusted part of everyday skincare and haircare routines.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "20",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "1M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "2.78%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "87",
+    brandName: "Brinton Sunscreen: Creators Meet Dermatologists",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/brinton.png",
+    logoImg: "/assets/images/case-study-logo/brinton.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/brinton-sunscreen/brinton-sunscreen-1.jpg",
+        url: "https://www.instagram.com/reel/DYpBMTfPzZU/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/brinton-sunscreen/brinton-sunscreen-2.jpg",
+        url: "https://www.instagram.com/reel/DYjSGB4vWod/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/brinton-sunscreen/brinton-sunscreen-1.jpg",
+        url: "https://www.instagram.com/reel/DYpBMTfPzZU/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/brinton-sunscreen/brinton-sunscreen-2.jpg",
+        url: "https://www.instagram.com/reel/DYjSGB4vWod/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To promote the sunscreen range as an everyday summer essential, building awareness through relatable lifestyle content and expert-led credibility.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "A two-pronged approach: lifestyle creators showed the sunscreen naturally within everyday summer routines, while dermatologists explained the importance of daily sun protection and the product's key benefits. Together, authentic integration and expert validation built trust, credibility and consideration.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Increased awareness and consideration with <strong>800K+ views</strong>, combining relatable creator content with dermatologist-backed expertise to position the sunscreen as an essential part of daily skincare.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "5",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "800K+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "2.89%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "88",
+    brandName: "Godrej Locks: Safety as an Everyday Act of Care",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/godrej.png",
+    logoImg: "/assets/images/case-study-logo/godrej.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/godrej-locks-care/godrej-locks-care-1.jpg",
+        url: "https://www.instagram.com/reel/DUdLDeukRmu/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/godrej-locks-care/godrej-locks-care-2.jpg",
+        url: "https://www.instagram.com/reel/DVLmFbuCg4d/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/godrej-locks-care/godrej-locks-care-1.jpg",
+        url: "https://www.instagram.com/reel/DUdLDeukRmu/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/godrej-locks-care/godrej-locks-care-2.jpg",
+        url: "https://www.instagram.com/reel/DVLmFbuCg4d/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Through Valentine's Day, the Coimbatore Design Perspective, an Ahmedabad visit, digital locks and the Cartini campaign, build awareness of Godrej Locks as a brand trusted for generations.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Reinforced Godrej's legacy of trust, design and security by collaborating with tech, home décor and lifestyle influencers. The content showed safety as an everyday expression of care, woven into real, relatable moments rather than grand gestures.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Strengthened brand trust and recall with <strong>2.1M+ views</strong> and a <strong>23.46% engagement rate</strong>, reinforcing Godrej's legacy of safety and design in a modern, relatable context.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "13",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "2.1M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "23.46%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "1 Month",
+      },
+    ],
+  },
+  {
+    id: "89",
+    brandName: "Godrej Locks: Smart Homes, Summer to Monsoon",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/godrej.png",
+    logoImg: "/assets/images/case-study-logo/godrej.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/godrej-locks-smart-home/godrej-locks-smart-home-1.jpg",
+        url: "https://www.instagram.com/reel/DZuRfzFpoK6/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/godrej-locks-smart-home/godrej-locks-smart-home-2.jpg",
+        url: "https://www.instagram.com/reel/DW8Q5ltCo2R/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/godrej-locks-smart-home/godrej-locks-smart-home-1.jpg",
+        url: "https://www.instagram.com/reel/DZuRfzFpoK6/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/godrej-locks-smart-home/godrej-locks-smart-home-2.jpg",
+        url: "https://www.instagram.com/reel/DW8Q5ltCo2R/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Through the Design Perspective event, Mother's Day, an Experience Centre visit, Skido, the Smart Home Expo, summer travel, Father's Day, the Neo Pro View launch and monsoon content, build awareness of Godrej Locks as a brand trusted for generations.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Reinforced Godrej's legacy of trust, innovation and home safety by collaborating with lifestyle, tech, comedy, travel, chef, architecture, home décor and parenting influencers. Design-led storytelling, seasonal relevance, everyday integrations and experience-driven content showed how Godrej's smart home solutions fit seamlessly into modern living.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Strengthened brand trust and recall with <strong>8M+ views</strong> and a <strong>20.99% engagement rate</strong>, making Godrej's legacy of safety, innovation and design more relevant in everyday life.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "34",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "8M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "20.99%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "90",
+    brandName: "Godrej Locks: A Festive Season of Trust",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/godrej.png",
+    logoImg: "/assets/images/case-study-logo/godrej.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/godrej-locks-festive/godrej-locks-festive-1.jpg",
+        url: "https://www.instagram.com/reel/Dc1I2WktmD8/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/godrej-locks-festive/godrej-locks-festive-2.jpg",
+        url: "https://www.instagram.com/reel/DdQqD3LMG6u/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/godrej-locks-festive/godrej-locks-festive-1.jpg",
+        url: "https://www.instagram.com/reel/Dc1I2WktmD8/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/godrej-locks-festive/godrej-locks-festive-2.jpg",
+        url: "https://www.instagram.com/reel/DdQqD3LMG6u/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Across Skido, NEH, the Design Perspective event, Independence Day, Raksha Bandhan, Onam, Janmashtami and Ganesh Chaturthi, strengthen awareness of Godrej Locks as a trusted name in home safety while showcasing its evolving range of smart, design-led home solutions.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Built on Godrej's legacy of trust, innovation, design and home safety through collaborations with lifestyle, interior design, parenting, travel and regional influencers. Content centred on festive occasions, cultural moments, home upgrades and everyday experiences, presenting Godrej's locks and smart home solutions through relatable, premium storytelling.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Strengthened brand visibility, trust and recall with <strong>25.2M+ views</strong> and a <strong>25.75% engagement rate</strong>, showcasing Godrej's smart home and lock solutions as relevant to modern living.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "17",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "25.2M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "25.75%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "91",
+    brandName: "Sennheiser HDB 630: Sound First",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/sennheiser-2026.png",
+    logoImg: "/assets/images/case-study-logo/sennheiser-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/sennheiser-hdb-630/sennheiser-hdb-630-1.jpg",
+        url: "https://www.youtube.com/watch?v=eCSqVCX0jvE&t=200s",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/sennheiser-hdb-630/sennheiser-hdb-630-2.jpg",
+        url: "https://www.youtube.com/watch?v=yXDTFkLWLI0",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/sennheiser-hdb-630/sennheiser-hdb-630-1.jpg",
+        url: "https://www.youtube.com/watch?v=eCSqVCX0jvE&t=200s",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/sennheiser-hdb-630/sennheiser-hdb-630-2.jpg",
+        url: "https://www.youtube.com/watch?v=yXDTFkLWLI0",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Position the Sennheiser HDB 630 as the most premium, sound-first wireless headphone in the ₹45K segment, targeting listeners who value clarity, detail and true audio over bass and ANC alone.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Leveraged tech creators to highlight real listening experiences instead of spec-heavy content, built around a \"sound-first vs bass-first\" narrative that establishes the HDB 630 as the more refined, balanced choice. Opinion-led CTAs like \"Sound vs ANC\" sparked conversation and qualified the audience's mindset.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Deliverables",
+        brandInfoDescription1:
+          "Tech reviewers and audiophile-focused creators who put product experience over hype, with a mix of YouTube long-form reviews and Instagram Reels for both reach and depth.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "10",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "150K+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "8 Weeks",
+      },
+    ],
+  },
+  {
+    id: "92",
+    brandName: "Lenskart Contact Lenses: The Everyday Glow",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/lenskart-2026.png",
+    logoImg: "/assets/images/case-study-logo/lenskart-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/lenskart-lenses/lenskart-lenses-1.jpg",
+        url: "https://www.instagram.com/reel/DUAxgT-kXaM/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/lenskart-lenses/lenskart-lenses-2.jpg",
+        url: "https://www.instagram.com/reel/DT0EzpLiZoV/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/lenskart-lenses/lenskart-lenses-1.jpg",
+        url: "https://www.instagram.com/reel/DUAxgT-kXaM/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/lenskart-lenses/lenskart-lenses-2.jpg",
+        url: "https://www.instagram.com/reel/DT0EzpLiZoV/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To promote clear and coloured contact lenses as a daily essential, perfect for travel, beauty and everyday wear, adding an effortless glow.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Collaborated with a mix of regional beauty, lifestyle and travel creators on a performance-driven campaign, producing trending content that boosted conversation and consideration through auto DMs.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Collaborated with <strong>25 micro, macro and mega creators</strong> and garnered <strong>1.4M+ views</strong> with an <strong>engagement rate of over 25%</strong>.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "25",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "1.4M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "25%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "60 Days",
+      },
+    ],
+  },
+  {
+    id: "93",
+    brandName: "Royal Green: Live Up Success",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/royal-green-2026.png",
+    logoImg: "/assets/images/case-study-logo/royal-green-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/royal-green/royal-green-1.jpg",
+        url: "https://www.instagram.com/reel/DSWn4loDa6R/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/royal-green/royal-green-2.jpg",
+        url: "https://www.instagram.com/reel/DSukSeVie7w/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/royal-green/royal-green-1.jpg",
+        url: "https://www.instagram.com/reel/DSWn4loDa6R/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/royal-green/royal-green-2.jpg",
+        url: "https://www.instagram.com/reel/DSukSeVie7w/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To drive awareness of the revamped tagline LIVE UP SUCCESS for Royal Green Whisky from the house of ADS Spirits through influencers from Hyderabad.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Creators from different walks of life shared and celebrated their small successes with their audiences, integrating the brand's tagline.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Drove a strong <strong>31% engagement rate</strong> and <strong>1.2M+ views</strong> with just micro creators, sparking conversation about celebrating the small wins in life instead of waiting for one big moment.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "6",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "1.2M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "31%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "45 Days",
+      },
+    ],
+  },
+  {
+    id: "94",
+    brandName: "BOHO Whisky: Blend Out of the Crowd",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/boho-whisky.png",
+    logoImg: "/assets/images/case-study-logo/boho-whisky.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/boho-whisky/boho-whisky-1.jpg",
+        url: "https://www.instagram.com/reel/DSUxchAEmG_/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/boho-whisky/boho-whisky-2.jpg",
+        url: "https://www.instagram.com/p/DSSdIXmEYT9/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/boho-whisky/boho-whisky-1.jpg",
+        url: "https://www.instagram.com/reel/DSUxchAEmG_/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/boho-whisky/boho-whisky-2.jpg",
+        url: "https://www.instagram.com/p/DSSdIXmEYT9/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To drive awareness of the newly launched BOHO Whisky from the house of ADS Spirits through influencers from North India.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Creators from different walks of life shared how they became trendsetters in their fields rather than trend followers, weaving in the brand's tagline: BLEND OUT of the crowd.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Drove a strong <strong>20% engagement rate</strong> and <strong>700K+ views</strong>, sparking conversation about how some of social media's favourite creators started the trends everyone follows today.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "6",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "700K+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Engagement Rate",
+        brandBoxCount: "20%",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "45 Days",
+      },
+    ],
+  },
+  {
+    id: "95",
+    brandName: "Primetrace: Rewriting the Consumer AI Story",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/primetrace.png",
+    logoImg: "/assets/images/case-study-logo/primetrace.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/primetrace/primetrace-1.jpg",
+        url: "https://www.linkedin.com/posts/anupammittal007_bharat-doesnt-pay-is-a-lazy-expensive-activity-7443189207990169600-Hpih",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/primetrace/primetrace-2.jpg",
+        url: "https://www.linkedin.com/posts/radhikagupta2_550-cr-arr-with-200-cr-ebitda-in-consumer-share-7442491986835660800-I2D3",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/primetrace/primetrace-1.jpg",
+        url: "https://www.linkedin.com/posts/anupammittal007_bharat-doesnt-pay-is-a-lazy-expensive-activity-7443189207990169600-Hpih",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/primetrace/primetrace-2.jpg",
+        url: "https://www.linkedin.com/posts/radhikagupta2_550-cr-arr-with-200-cr-ebitda-in-consumer-share-7442491986835660800-I2D3",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Position Primetrace as India's leading consumer AI startup through influencer-led storytelling that highlights its scale, profitability and unique \"house of apps\" model, while challenging existing perceptions about consumer AI and monetisation in India.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Activated a diverse mix of creators across celebrity founders, business operators, marketing voices and tech experts to seed the narrative through POV-led, organic content, focused on myth-breaking, insight-driven hooks to spark conversation.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "The campaign drove strong narrative adoption and high-intent engagement with <strong>25 creators</strong> in <strong>4 days</strong>. Conversations centred on profitability in consumer AI and Bharat user behaviour, showing strong alignment with the intended messaging.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "25",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Duration",
+        brandBoxCount: "4 Days",
+      },
+    ],
+  },
+  {
+    id: "96",
+    brandName: "BuzzBallz: Bring Your Own Ballz to Bengaluru",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/buzzballz.png",
+    logoImg: "/assets/images/case-study-logo/buzzballz.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/buzzballz-launch/buzzballz-launch-1.jpg",
+        url: "https://www.youtube.com/watch?v=EPvOlbsAvo8",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/buzzballz-launch/buzzballz-launch-2.jpg",
+        url: "https://www.instagram.com/reel/DTnUa6akqAf/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/buzzballz-launch/buzzballz-launch-1.jpg",
+        url: "https://www.youtube.com/watch?v=EPvOlbsAvo8",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/buzzballz-launch/buzzballz-launch-2.jpg",
+        url: "https://www.instagram.com/reel/DTnUa6akqAf/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To drive awareness and buzz around the Bengaluru launch of BuzzBallz, fun and quirky ready-to-drink cocktails in hand-sized ball cans, after strong demand in the US.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "A mix of comedy, lifestyle and alcohol-review creators on Instagram built buzz around the launch with a twist on BYOB: bring your own ballz to the house party.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Drove strong product awareness and excitement with <strong>4.7M+ views</strong> from <strong>14 creators</strong>, positioning BuzzBallz as the go-to drink for house parties and pre-drinks.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "14",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "4.7M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "30 Days",
+      },
+    ],
+  },
+  {
+    id: "97",
+    brandName: "Westin Residences Gurugram by Whiteland",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/whiteland.jpg",
+    logoImg: "/assets/images/case-study-logo/whiteland.jpg",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/whiteland-westin/whiteland-westin-1.jpg",
+        url: "https://www.instagram.com/reels/DVtEAuYAAlf/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/whiteland-westin/whiteland-westin-2.jpg",
+        url: "https://www.instagram.com/reels/DY93BiEtOkv/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/whiteland-westin/whiteland-westin-1.jpg",
+        url: "https://www.instagram.com/reels/DVtEAuYAAlf/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/whiteland-westin/whiteland-westin-2.jpg",
+        url: "https://www.instagram.com/reels/DY93BiEtOkv/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To establish Westin Residences Gurugram by Whiteland as India's biggest branded residence, managed by Marriott, by showcasing its hospitality-led living, premium amenities, strategic location and investment potential through credible creator-led storytelling.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "The campaign highlighted Marriott-managed living, world-class amenities and the project's investment appeal, while driving qualified interest through comment-triggered auto DMs that directed audiences to the sales gallery for site visits.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Collaborated with <strong>2 micro and macro creators</strong> and garnered <strong>100K+ views</strong>.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "2",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "100K+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "1 Month",
+      },
+    ],
+  },
+  {
+    id: "98",
+    brandName: "Vanesa: Premium Fragrance, Everyday Price",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/vanesa.jpg",
+    logoImg: "/assets/images/case-study-logo/vanesa.jpg",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/vanesa/vanesa-1.jpg",
+        url: "https://www.instagram.com/reels/DZ4_mbFtzu0/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/vanesa/vanesa-2.jpg",
+        url: "https://www.instagram.com/reels/DZz_ShTMmhj/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/vanesa/vanesa-1.jpg",
+        url: "https://www.instagram.com/reels/DZ4_mbFtzu0/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/vanesa/vanesa-2.jpg",
+        url: "https://www.instagram.com/reels/DZz_ShTMmhj/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To position Vanesa Perfume as an affordable yet premium everyday fragrance by highlighting its long-lasting scent, premium notes and compliment-worthy appeal through authentic creator reviews.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Partnered with a mix of lifestyle, fashion, grooming and fragrance creators to tell relatable stories around real-life fragrance moments. The campaign focused on driving product discovery and purchase intent through engaging reviews and auto DMs.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Collaborated with <strong>6 micro and macro creators</strong> and garnered <strong>1.2M+ views</strong> with over <strong>310K engagements</strong>.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "6",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "1.2M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "1 Month",
+      },
+    ],
+  },
+  {
+    id: "99",
+    brandName: "Crompton Smart Water Pumps: Unboxed by the Experts",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/crompton-2026.png",
+    logoImg: "/assets/images/case-study-logo/crompton-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/crompton-pumps/crompton-pumps-1.jpg",
+        url: "https://www.youtube.com/watch?v=DcOw33LMazY",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/crompton-pumps/crompton-pumps-2.jpg",
+        url: "https://youtu.be/F7qAhGtmxwg",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/crompton-pumps/crompton-pumps-1.jpg",
+        url: "https://www.youtube.com/watch?v=DcOw33LMazY",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/crompton-pumps/crompton-pumps-2.jpg",
+        url: "https://youtu.be/F7qAhGtmxwg",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To promote Crompton's line of smart water pumps through engaging and creative video content.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Collaborated with farmers, plumbing professionals and tech influencers for detailed unboxing and installation showcases.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Generated over <strong>1.3 million views</strong> with <strong>10 creators</strong>, reaching a relevant, high-intent audience.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "10",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "1.3M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "100",
+    brandName: "Mamaearth Sale: Celebrities and Creators, April to June",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/mamaearth-2026.png",
+    logoImg: "/assets/images/case-study-logo/mamaearth-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q2/mamaearth-sale-q2-1.jpg",
+        url: "https://www.instagram.com/reel/DWtoMa5irGp/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q2/mamaearth-sale-q2-2.jpg",
+        url: "https://www.instagram.com/reel/DXg5u6JDITV/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q2/mamaearth-sale-q2-1.jpg",
+        url: "https://www.instagram.com/reel/DWtoMa5irGp/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q2/mamaearth-sale-q2-2.jpg",
+        url: "https://www.instagram.com/reel/DXg5u6JDITV/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Boost visibility for the Mamaearth Sale through regional creators, using humour, lifestyle and skincare content to drive engagement and sales.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Shortlisted a diverse mix of high-engagement celebrities and content creators to maximise campaign reach and ROI.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Executed the campaign with <strong>66 creators</strong>, delivering over <strong>23.73M engagements</strong>.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "66",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "23.73M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Likes",
+        brandBoxCount: "10K+",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "101",
+    brandName: "Mamaearth Sale: Regional Creators, January to March",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/mamaearth-2026.png",
+    logoImg: "/assets/images/case-study-logo/mamaearth-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q1/mamaearth-sale-q1-1.jpg",
+        url: "https://www.instagram.com/reel/DVlSes7EZ0P/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q1/mamaearth-sale-q1-2.jpg",
+        url: "https://www.instagram.com/reel/DTVGTxTCXr_/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q1/mamaearth-sale-q1-1.jpg",
+        url: "https://www.instagram.com/reel/DVlSes7EZ0P/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/mamaearth-sale-q1/mamaearth-sale-q1-2.jpg",
+        url: "https://www.instagram.com/reel/DTVGTxTCXr_/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Increase brand awareness around the Mamaearth Sale and drive higher product sales through regional creators, using humour, lifestyle and skincare content to maximise reach and engagement.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Shortlisted a diverse mix of high-engagement regional creators across humour, lifestyle and skincare to maximise campaign reach and ROI.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Collaborated with <strong>67 creators</strong>, achieving <strong>25.38M+ engagements</strong> across the campaign.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "67",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "25.38M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Likes",
+        brandBoxCount: "10K+",
+      },
+      {
+        brandbox_id: "4",
+        brandBoxName: "Duration",
+        brandBoxCount: "3 Months",
+      },
+    ],
+  },
+  {
+    id: "102",
+    brandName: "Sennheiser Accentum: World Music Day Playlists",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/sennheiser-2026.png",
+    logoImg: "/assets/images/case-study-logo/sennheiser-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/sennheiser-accentum/sennheiser-accentum-1.jpg",
+        url: "https://www.instagram.com/pragatiimanchandaa",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/sennheiser-accentum/sennheiser-accentum-2.jpg",
+        url: "https://www.instagram.com/_.arynnnnnnn",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/sennheiser-accentum/sennheiser-accentum-1.jpg",
+        url: "https://www.instagram.com/pragatiimanchandaa",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/sennheiser-accentum/sennheiser-accentum-2.jpg",
+        url: "https://www.instagram.com/_.arynnnnnnn",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "Celebrate World Music Day by sharing a playlist that reflects each creator's personality, mood or memories, using it as the central hook of the content, and naturally integrate the Sennheiser Accentum into everyday listening while keeping the focus on the music and the story rather than the product.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "Leverage the emotional connection people have with their playlists to drive authentic storytelling around music, positioning the Sennheiser Accentum as the natural companion for hearing every playlist the way it was meant to be heard.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Drove <strong>390K+ views</strong> and <strong>81K+ engagements</strong> with <strong>16 creators</strong>, building stronger brand love through authentic creator content.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "16",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "390K+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "1 Week",
+      },
+    ],
+  },
+  {
+    id: "103",
+    brandName: "TARC: Luxury Living, Told by Creators",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/tarc-2026.png",
+    logoImg: "/assets/images/case-study-logo/tarc-2026.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/tarc/tarc-1.jpg",
+        url: "https://www.instagram.com/reel/DdTgCTOPJd1/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/tarc/tarc-2.jpg",
+        url: "https://www.instagram.com/reel/DecAmQcAhQn/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/tarc/tarc-1.jpg",
+        url: "https://www.instagram.com/reel/DdTgCTOPJd1/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/tarc/tarc-2.jpg",
+        url: "https://www.instagram.com/reel/DecAmQcAhQn/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To drive awareness across different parts of Delhi for TARC's ready-to-move-in luxury properties.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "We moved away from traditional sample-flat walkthrough content and engaged comedy and lifestyle creators to drive maximum engagement and relatability through a fresh approach.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Drove strong awareness and aspiration with <strong>2.8M+ views</strong> from just <strong>4 creators</strong>, positioning the properties as modern luxury living with Indian roots and aesthetic interiors.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "4",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "2.8M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "4 Months",
+      },
+    ],
+  },
+  {
+    id: "104",
+    brandName: "BuzzBallz Rasmalai: The Festive Gifting Upgrade",
+    brandHashtag: "",
+    brandLogo: "/assets/images/case-study-logo/buzzballz.png",
+    logoImg: "/assets/images/case-study-logo/buzzballz.png",
+    images: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/buzzballz-rasmalai/buzzballz-rasmalai-1.jpg",
+        url: "https://www.instagram.com/reel/DfZH-D6Cmm3/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/buzzballz-rasmalai/buzzballz-rasmalai-2.jpg",
+        url: "https://www.instagram.com/reel/DfcY9ZRgiYb/",
+      },
+    ],
+    feedURL: [
+      {
+        id: "1",
+        img: "/assets/images/case-studies/2026/buzzballz-rasmalai/buzzballz-rasmalai-1.jpg",
+        url: "https://www.instagram.com/reel/DfZH-D6Cmm3/",
+      },
+      {
+        id: "2",
+        img: "/assets/images/case-studies/2026/buzzballz-rasmalai/buzzballz-rasmalai-2.jpg",
+        url: "https://www.instagram.com/reel/DfcY9ZRgiYb/",
+      },
+    ],
+    brandInfo: [
+      {
+        brandInfo_id: "1",
+        brandInfoTitle: "Objective",
+        brandInfoDescription1:
+          "To drive awareness and buzz around the launch of a new limited-edition flavour in Bengaluru and Goa for the festive season.",
+      },
+      {
+        brandInfo_id: "2",
+        brandInfoTitle: "Strategy",
+        brandInfoDescription1:
+          "A diverse mix of comedy and lifestyle creators on Instagram generated strong buzz around the launch of Rasmalai BuzzBallz in Bengaluru and Goa. The campaign positioned the ready-to-drink cocktail as a fun, modern upgrade to traditional festive gifting, replacing the predictable soan papdi box with a flavourful party favourite.",
+      },
+      {
+        brandInfo_id: "3",
+        brandInfoTitle: "Impact",
+        brandInfoDescription1:
+          "Built strong awareness and excitement around the limited-edition launch with <strong>23 creators</strong> and <strong>4M+ views</strong>, establishing BuzzBallz as the standout festive gifting choice.",
+      },
+    ],
+    brandResultText: "Campaign Performance",
+    brandbox: [
+      {
+        brandbox_id: "1",
+        brandBoxName: "Influencers",
+        brandBoxCount: "23",
+      },
+      {
+        brandbox_id: "2",
+        brandBoxName: "Views",
+        brandBoxCount: "4M+",
+      },
+      {
+        brandbox_id: "3",
+        brandBoxName: "Duration",
+        brandBoxCount: "45 Days",
+      },
+    ],
+  },
 ];
 
 export const NewsData = [
@@ -9131,6 +11558,11 @@ export const brandData = [
     title: "Oriflame",
   },
   {
+    brandLogoWebp: amazonLogoWebp,
+    brandLogo: amazonLogo,
+    title: "Amazon",
+  },
+  {
     brandLogoWebp: wildstoneWebp,
     brandLogo: wildstone,
     brandLogo2x: wildstone2x,
@@ -9159,6 +11591,11 @@ export const brandData = [
     title: "HK Vitals",
   },
   {
+    brandLogoWebp: southernComfortLogoWebp,
+    brandLogo: southernComfortLogo,
+    title: "Southern Comfort",
+  },
+  {
     brandLogoWebp: upakarmawebp,
     brandLogo: upakarma,
     brandLogo2x: upakarma2x,
@@ -9178,6 +11615,11 @@ export const brandData = [
     brandLogo2x: MG2x,
     brandLogo3x: MG3x,
     title: "MG",
+  },
+  {
+    brandLogoWebp: aqualogicaLogoWebp,
+    brandLogo: aqualogicaLogo,
+    title: "Aqualogica",
   },
   {
     brandLogoWebp: royalenfieldWebp,
@@ -9201,6 +11643,11 @@ export const brandData = [
     title: "Cinthol",
   },
   {
+    brandLogoWebp: drShethsLogoWebp,
+    brandLogo: drShethsLogo,
+    title: "Dr. Sheth's",
+  },
+  {
     brandLogoWebp: godrejExpertWebp,
     brandLogo: godrejExpert,
     brandLogo2x: godrejExpert2x,
@@ -9220,6 +11667,11 @@ export const brandData = [
     brandLogo2x: evocus2x,
     brandLogo3x: evocus3x,
     title: "Evocus",
+  },
+  {
+    brandLogoWebp: esthemaxLogoWebp,
+    brandLogo: esthemaxLogo,
+    title: "Esthemax",
   },
   {
     brandLogoWebp: samsungwebp,
@@ -9243,6 +11695,11 @@ export const brandData = [
     title: "Crompton",
   },
   {
+    brandLogoWebp: navratnaLogoWebp,
+    brandLogo: navratnaLogo,
+    title: "Navratna",
+  },
+  {
     brandLogo: WB,
     brandLogoWebp: WBwebp,
     brandLogo2x: WB2x,
@@ -9262,6 +11719,11 @@ export const brandData = [
     brandLogo2x: snitch2x,
     brandLogo3x: snitch3x,
     title: "Snitch",
+  },
+  {
+    brandLogoWebp: bbluntLogoWebp,
+    brandLogo: bbluntLogo,
+    title: "BBlunt",
   },
   {
     brandLogoWebp: paytmwebp,
@@ -9285,6 +11747,11 @@ export const brandData = [
     title: "Emcure",
   },
   {
+    brandLogoWebp: kiwiLogoWebp,
+    brandLogo: kiwiLogo,
+    title: "Kiwi Insurance",
+  },
+  {
     brandLogoWebp: mplWebp,
     brandLogo: mpl,
     brandLogo2x: mpl2x,
@@ -9306,36 +11773,51 @@ export const brandData = [
     title: "Kayak",
   },
   {
+    brandLogoWebp: freshTerraLogoWebp,
+    brandLogo: freshTerraLogo,
+    title: "Fresh Terra",
+  },
+  {
     brandLogoWebp: gqwebp,
     brandLogo: gq,
     brandLogo2x: gq2x,
     brandLogo3x: gq3x,
     title: "GQ",
   },
-   {
+  {
     brandLogoWebp: audiwebp,
     brandLogo: audi,
     title: "Audi",
   },
-  
-   {
+  {
     brandLogoWebp: toyotawebp,
     brandLogo: toyota,
     title: "Toyota",
-  }, 
-   {
+  },
+  {
+    brandLogoWebp: shreeCementLogoWebp,
+    brandLogo: shreeCementLogo,
+    title: "Shree Cement",
+  },
+  {
     brandLogoWebp: bluesemiwebp,
     brandLogo: bluesemi,
     title: "Bluesemi",
-  },{
+  },
+  {
     brandLogoWebp: cultfitwebp,
     brandLogo: cultfit,
     title: "Cult Fit",
-  }
-  ,{
+  },
+  {
     brandLogoWebp: diataalwebp,
     brandLogo: diataal,
     title: "Diataal",
+  },
+  {
+    brandLogoWebp: inalsaLogoWebp,
+    brandLogo: inalsaLogo,
+    title: "Inalsa",
   },
   {
     brandLogoWebp: galactwebp,
@@ -9351,6 +11833,16 @@ export const brandData = [
     brandLogoWebp: littleswebp,
     brandLogo: littles,
     title: "Littles",
+  },
+  {
+    brandLogoWebp: sloansLogoWebp,
+    brandLogo: sloansLogo,
+    title: "Sloan's",
+  },
+  {
+    brandLogoWebp: womancartLogoWebp,
+    brandLogo: womancartLogo,
+    title: "WomanCart",
   },
   {
     brandLogoWebp: tecnomobilewebp,
